@@ -1,0 +1,8 @@
+soundfile available: 0.14.0
+torchaudio: 2.4.0+cu121 backends: ['soundfile']
+train-other-500    decoded 10/10 OK  sr={16000}
+dev-clean          decoded 10/10 OK  sr={16000}
+dev-other          decoded 10/10 OK  sr={16000}
+test-clean         decoded 10/10 OK  sr={16000}
+test-other         decoded 10/10 OK  sr={16000}
+DECODE CHECK DONE

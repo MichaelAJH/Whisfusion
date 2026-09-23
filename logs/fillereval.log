@@ -1,0 +1,4 @@
+=== NEW noisy-filler + 960h CTC on test-clean (n=200) ===
+SUMMARY: {"native": 15.63, "head": 13.06, "oracle": 3.92, "ctc": 9.6, "mbr": 8.66, "mbr_multi": 9.73, "head_fallbacks": 79, "n": 200}
+=== NEW noisy-filler + 960h CTC on test-other (n=200) ===
+SUMMARY: {"native": 25.15, "head": 22.4, "oracle": 12.65, "ctc": 20.9, "mbr": 20.46, "mbr_multi": 20.52, "head_fallbacks": 71, "n": 200}

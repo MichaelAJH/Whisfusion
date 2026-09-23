@@ -1,0 +1,7 @@
+SMDM pretrained_models/mdm_safetensors/mdm-170M-100e18-rsl-0.01.safetensors
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:01<00:04,  1.01s/it]Fetching 5 files:  60%|██████    | 3/5 [00:01<00:00,  2.62it/s]Fetching 5 files:  60%|██████    | 3/5 [00:19<00:13,  6.67s/it]Fetching 5 files:  80%|████████  | 4/5 [00:53<00:13, 13.32s/it]Fetching 5 files: 100%|██████████| 5/5 [00:53<00:00, 10.66s/it]
+WF /home/rintern18/PE-experiments/whisfusion/hf_ckpt
+ckpt: hf_ckpt/whisfusion_stage1_adapter.pt
+ckpt: hf_ckpt/whisfusion_stage2_decoder.pt
+copied stage2 adapter
+ALLDL_DONE

@@ -1,0 +1,22 @@
+=== JOINT TRAIN LoRA+heads (1583x3) ===
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+train 1583 files x3ep | LoRA r=16 params=2875392 | lr 0.0005 lam_fill 1.0
+ep0 step400 L_del=0.457 L_ins=0.620 L_fill=0.508 (400ex 126s)
+ep0 step800 L_del=0.333 L_ins=0.527 L_fill=2.965 (400ex 252s)
+ep0 step1200 L_del=0.084 L_ins=0.317 L_fill=4.747 (400ex 377s)
+== epoch 0 saved /tmp/wf_data/lora_heads.pt ==
+=== EVAL LoRA thresh 0.7 ===
+loaded LoRA (r=16) + heads from /tmp/wf_data/lora_heads.pt
+SUMMARY: {"native": 600.26, "head": 600.26, "oracle": 438.91, "head_fallbacks": 40, "n": 40}
+=== EVAL LoRA thresh 0.85 ===
+loaded LoRA (r=16) + heads from /tmp/wf_data/lora_heads.pt
+SUMMARY: {"native": 600.26, "head": 600.26, "oracle": 438.91, "head_fallbacks": 40, "n": 40}
+=== EVAL LoRA thresh 0.95 ===
+loaded LoRA (r=16) + heads from /tmp/wf_data/lora_heads.pt
+SUMMARY: {"native": 600.26, "head": 600.26, "oracle": 438.91, "head_fallbacks": 40, "n": 40}

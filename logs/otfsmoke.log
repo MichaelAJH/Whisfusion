@@ -1,0 +1,8 @@
+on-the-fly CTC: 40 utts x1ep, lr 0.0003, warmup 1
+ep0 step10 ctc=72.304 (10ex 1s)
+ep0 step20 ctc=29.055 (10ex 2s)
+ep0 step30 ctc=16.393 (10ex 2s)
+ep0 step40 ctc=14.061 (10ex 3s)
+== epoch 0 saved ==
+DONE
+EXIT=0

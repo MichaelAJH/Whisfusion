@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+#PBS -N pe_gpu_worker
+#PBS -q coss_agpu
+#PBS -l select=1:ncpus=8:mem=192gb:ngpus=1:Qlist=agpu:container_engine=singularity
+#PBS -l walltime=72:00:00
+#PBS -v CONTAINER_IMAGE=147.46.121.38:5000/ubuntu:18.04-gpu,PBS_CONTAINER_ARGS=--no-https
+#PBS -o /home/rintern18/PE-experiments/whisfusion/logs/worker_pbs.out
+#PBS -e /home/rintern18/PE-experiments/whisfusion/logs/worker_pbs.err
+
+# Persistent GPU worker: HOLDS the allocation for the full walltime and never
+# voluntarily de-allocates (standing rule). Runs Phase A first, then serves any
+# task dropped into control/task.sh (oracle-length test, Track C, future stages),
+# so all subsequent GPU work reuses THIS one held allocation.
+# HARDENED: no set -e/-u (a script error must never end the job); stray HUP/TERM
+# ignored; the task server is wrapped in an outer guard so it can never fall through
+# to exit. Only PBS walltime/SIGKILL or a node failure can release the GPU.
+set +e +u
+trap '' HUP TERM
+W=/home/rintern18/PE-experiments/whisfusion
+cd "$W" || cd /home/rintern18/PE-experiments/whisfusion
+mkdir -p logs control
+export CUDA_VISIBLE_DEVICES=0
+export OMP_NUM_THREADS=8
+export PYTHONPATH="$W/src"
+PY=/home/rintern18/PE-experiments/fracpos-week1/.venv-gpu/bin/python
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader > logs/gpu_identity.log
+hostname > logs/worker_host.log
+
+# --- Phase A: inspection diagnostic ---
+if [ ! -f logs/INSPECT_DONE ]; then
+  $PY src/evaluation/inspect_whisfusion.py \
+    --data_path data/raw/LibriSpeech/test-clean \
+    --base_model_path pretrained_models/mdm_safetensors/mdm-170M-100e18-rsl-0.01.safetensors \
+    --adapter_path out/whisfusion_stage2_decoder.pt \
+    --out logs/inspection.json \
+    --max_files 90 --dump_topk_first 10 > logs/inspect_run.log 2>&1 && touch logs/INSPECT_DONE
+fi
+
+# --- HOLD + task server (never exit voluntarily) ---
+echo "HELD $(date '+%F %T') on $(hostname)" > logs/held.log
+# Outer guard: even if the inner loop somehow breaks, re-enter and keep holding.
+while true; do
+  while true; do
+    if [ -f control/task.sh ]; then
+      ts=$(date +%s)
+      mv control/task.sh "control/running_${ts}.sh" 2>/dev/null
+      ( bash "control/running_${ts}.sh" > "logs/task_${ts}.log" 2>&1 )
+      echo "done rc=$?" > "control/done_${ts}" 2>/dev/null
+    fi
+    echo "held $(date '+%F %T') host=$(hostname)" > logs/heartbeat.log 2>/dev/null
+    sleep 20
+  done
+  sleep 20
+done

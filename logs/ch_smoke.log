@@ -1,0 +1,15 @@
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+training on 40 files, 1 epochs, lr 0.001
+ep0 step10 loss_del=0.4055 loss_ins=0.9019 (10 ex, 1s)
+ep0 step20 loss_del=0.1118 loss_ins=0.1434 (10 ex, 3s)
+ep0 step30 loss_del=0.1824 loss_ins=0.1731 (10 ex, 4s)
+ep0 step40 loss_del=0.1968 loss_ins=0.2474 (10 ex, 5s)
+== epoch 0 done, saved /tmp/wf_data/edit_heads_smoke.pt ==
+DONE
+EXIT=0

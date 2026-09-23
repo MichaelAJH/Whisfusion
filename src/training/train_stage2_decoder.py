@@ -41,11 +41,13 @@ from data.dataset_stage1 import create_stage1_dataloader
 from safetensors.torch import load_file
 from transformers import AutoTokenizer
 
-def forward_process(batch, mask_token_id: int, eps=1e-3):
-   """Randomly masks portions of input batch."""
+def forward_process(batch, mask_token_id: int, eps=1e-3, min_ratio=0.0, max_ratio=1.0):
+   """Randomly masks portions of input batch. min/max_ratio bound the per-example mask
+   probability so training can match the high-mask inference regime (Stage-11)."""
    b, l = batch.shape
    t = torch.rand((b,), device=batch.device)
-   p_mask = (1 - eps) * t + eps
+   p_mask = min_ratio + (max_ratio - min_ratio) * t
+   p_mask = p_mask.clamp(min=eps)
    p_mask = p_mask[:, None].repeat(1, l)
    mask_indices = torch.rand((b, l), device=batch.device) < p_mask
    noisy_batch = torch.where(mask_indices, mask_token_id, batch)
@@ -291,17 +293,28 @@ def main(fabric: L.Fabric, args, out_dir: Path):
                    fabric.print("Now unfreezing ALL model parameters for Stage 2 fine-tuning")
                    
            else:
-               # Load full model
+               # Load base (safetensors) + warm-start checkpoint on top. The checkpoint
+               # may be safetensors OR a torch pickle (Stage-11 compat: our
+               # whisfusion_stage2_decoder.pt is a torch pickle, as the eval loads it).
                if fabric.global_rank == 0:
-                   state_dict = load_file(args.pretrain_path, device="cpu")
+                   base_state = load_file(args.base_model_path, device="cpu")
+                   try:
+                       over = load_file(args.pretrain_path, device="cpu")
+                   except Exception:
+                       over = torch.load(args.pretrain_path, map_location="cpu", weights_only=False)
+                       if isinstance(over, dict) and "state_dict" in over:
+                           over = over["state_dict"]
+                   state_dict = dict(base_state)
+                   state_dict.update(over)
                else:
                    state_dict = None
-               
-               state_dict, = fabric.broadcast_object_list([state_dict], src=0)
-               
+
+               if fabric.world_size > 1:  # single-device: rank 0 already has it
+                   state_dict, = fabric.broadcast_object_list([state_dict], src=0)
+
                model.load_state_dict(state_dict, strict=False)
                if fabric.global_rank == 0:
-                   fabric.print(f"Loaded full model weights from '{args.pretrain_path}'")
+                   fabric.print(f"Loaded base + warm-start '{args.pretrain_path}' ({len(state_dict)} tensors)")
                    
        except Exception as e:
            if fabric.global_rank == 0:
@@ -600,12 +613,39 @@ def main(fabric: L.Fabric, args, out_dir: Path):
                condition = condition.float()
            
            noisy_input, mask_indices = forward_process(
-               target_ids, 
-               mask_token_id=config.padded_vocab_size
+               target_ids,
+               mask_token_id=config.padded_vocab_size,
+               min_ratio=float(getattr(args, "min_mask_ratio", 0.0)),
+               max_ratio=float(getattr(args, "max_mask_ratio", 1.0)),
            )
-           
-           logits = model(idx=noisy_input, condition=condition)
-           loss = loss_func(logits[mask_indices], target_ids[mask_indices])
+
+           # --- Stage-11 (2): self-conditioned refinement ---------------------
+           # On a fraction of steps, reveal the model's OWN predictions at a random
+           # subset of masked positions, then predict the STILL-masked ones. This
+           # trains the model to refine given its own (imperfect) commits — the
+           # inference trajectory — attacking the NAR conditional-independence that
+           # produces subword cramp/skip. Flag off => identical to the baseline.
+           use_sc = getattr(args, "self_condition", False) and (
+               torch.rand(()).item() < float(getattr(args, "self_condition_prob", 0.5))
+           )
+           if use_sc:
+               with torch.no_grad():
+                   pred1 = model(idx=noisy_input, condition=condition).argmax(dim=-1)
+               reveal = mask_indices & (
+                   torch.rand(target_ids.shape, device=target_ids.device)
+                   < float(getattr(args, "self_condition_reveal", 0.5))
+               )
+               loss_positions = mask_indices & (~reveal)
+               if bool(loss_positions.any()):
+                   sc_input = torch.where(reveal, pred1, noisy_input)
+                   logits = model(idx=sc_input, condition=condition)
+                   loss = loss_func(logits[loss_positions], target_ids[loss_positions])
+               else:  # degenerate: nothing left to predict -> standard step
+                   logits = model(idx=noisy_input, condition=condition)
+                   loss = loss_func(logits[mask_indices], target_ids[mask_indices])
+           else:
+               logits = model(idx=noisy_input, condition=condition)
+               loss = loss_func(logits[mask_indices], target_ids[mask_indices])
            
            # Scale loss for gradient accumulation
            loss = loss / accumulation_steps
@@ -768,6 +808,12 @@ def main(fabric: L.Fabric, args, out_dir: Path):
                fabric.print("==> Early stop, breaking training loop")
            break
    
+   # Stage-11: always save the FINAL model weights (not just best-val), so a
+   # fine-tune that doesn't improve val still yields the post-training checkpoint.
+   fabric.save(out_dir / "model_final.pt", model.state_dict())
+   if fabric.global_rank == 0:
+       fabric.print(f"Saved FINAL model to {out_dir / 'model_final.pt'}")
+
    if fabric.global_rank == 0:
        fabric.print("\nStage 2 fine-tuning complete!")
        if args.early_stop_metric == 'wer' and 'best_val_wer' in state:
@@ -853,7 +899,16 @@ if __name__ == "__main__":
    
    # Resume training
    parser.add_argument('--resume', action='store_true', help='Resume from last checkpoint')
-   
+   # Stage-11 (2): self-conditioned refinement training
+   parser.add_argument('--self_condition', action='store_true',
+                       help='Reveal model own predictions at masked positions during training')
+   parser.add_argument('--self_condition_prob', type=float, default=0.5,
+                       help='Fraction of steps that use self-conditioning')
+   parser.add_argument('--self_condition_reveal', type=float, default=0.5,
+                       help='Fraction of masked positions revealed with model own prediction')
+   parser.add_argument('--min_mask_ratio', type=float, default=0.0)
+   parser.add_argument('--max_mask_ratio', type=float, default=1.0)
+
    args = parser.parse_args()
    
    # PyTorch settings

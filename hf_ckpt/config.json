@@ -1,0 +1,17 @@
+{
+  "model_type": "whisfusion",
+  "architecture": "WhisfusionModel",
+  "whisper_encoder": "openai/whisper-small",
+  "decoder": "SMDM-170M",
+  "encoder_params": 88200000,
+  "decoder_params": 170000000,
+  "adapter_params": 42500000,
+  "total_params": 300700000,
+  "vocab_size": 50257,
+  "max_length": 256,
+  "license": "apache-2.0",
+  "model_files": {
+    "stage2_full": "whisfusion_stage2_decoder.pt",
+    "stage1_adapter": "whisfusion_stage1_adapter.pt"
+  }
+}

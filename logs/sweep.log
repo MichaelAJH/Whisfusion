@@ -1,0 +1,6 @@
+=== threshold 0.7 ===
+SUMMARY: {"native": 4.55, "head": 6.37, "oracle": 4.04, "head_fallbacks": 15, "n": 40}
+=== threshold 0.85 ===
+SUMMARY: {"native": 4.55, "head": 5.91, "oracle": 4.04, "head_fallbacks": 25, "n": 40}
+=== threshold 0.95 ===
+SUMMARY: {"native": 4.55, "head": 4.83, "oracle": 4.04, "head_fallbacks": 35, "n": 40}

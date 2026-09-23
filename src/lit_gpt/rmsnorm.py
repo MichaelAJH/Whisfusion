@@ -2,7 +2,10 @@ import torch
 # Copyright (c) 2022, Tri Dao.
 # Adapted from https://github.com/NVIDIA/apex/blob/master/apex/contrib/layer_norm/layer_norm.py AND https://github.com/Dao-AILab/flash-attention/blob/7a983df74215e035e566e37125b0a71e3618f39d/flash_attn/ops/layer_norm.py#L16
 
-import dropout_layer_norm
+try:  # Stage-11 compat: flash-attn fused dropout+layernorm CUDA ext unavailable.
+    import dropout_layer_norm
+except Exception:  # pragma: no cover
+    dropout_layer_norm = None
 import torch
 from torch.nn import init
 
@@ -801,6 +804,11 @@ class DropoutAddLayerNorm(torch.nn.Module):
         )
         
 def rms_norm(x, weight, epsilon):
+    if dropout_layer_norm is None:  # pure-torch RMSNorm fallback (numerically equivalent)
+        dtype = x.dtype
+        xf = x.float()
+        normed = xf * torch.rsqrt(torch.mean(xf * xf, dim=-1, keepdim=True) + epsilon)
+        return (weight * normed.to(dtype))
     return DropoutAddLayerNormFn.apply(
         x, None, weight, None, None, None, 0.0, epsilon, False, False, True
     )

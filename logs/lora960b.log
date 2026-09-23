@@ -1,0 +1,20 @@
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+train 4800 files, epochs 0->1 | LoRA r=16 params=2875392 | lr 0.0001 lam_fill 2.0 seed 42
+ep0 step800 L_del=0.362 L_ins=0.336 L_fill=0.269 (800ex 255s)
+ep0 step1600 L_del=0.281 L_ins=0.319 L_fill=0.231 (800ex 506s)
+ep0 step2400 L_del=0.263 L_ins=0.264 L_fill=0.222 (800ex 755s)
+ep0 step3200 L_del=0.314 L_ins=0.408 L_fill=0.239 (800ex 1006s)
+ep0 step4000 L_del=0.287 L_ins=0.381 L_fill=0.224 (800ex 1261s)
+== epoch 0 saved /tmp/wf_data/lora_heads_960b.pt ==
+DONE
+TRAIN_EXIT=0
+=== step-matched mixed filler on test-clean (n=150) ===
+SUMMARY: {"native": 13.47, "head": 12.72, "oracle": 6.05, "ctc": 10.34, "mbr": 9.46, "mbr_multi": 9.39, "head_fallbacks": 109, "n": 150}
+=== step-matched mixed filler on test-other (n=150) ===
+SUMMARY: {"native": 17.09, "head": 16.49, "oracle": 9.72, "ctc": 16.65, "mbr": 16.27, "mbr_multi": 16.15, "head_fallbacks": 109, "n": 150}

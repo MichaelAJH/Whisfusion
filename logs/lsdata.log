@@ -1,0 +1,38 @@
+=== /tmp/wf_data top ===
+total 6985836
+drwx------  7 rintern18 docker       4096 Sep  4 01:46 .
+drwxrwxrwt 37 root      root        49152 Sep  4 01:27 ..
+-rw-------  1 rintern18 docker  876215712 Sep  3 21:38 base.safetensors
+-rw-------  1 rintern18 docker 1046192032 Sep  3 21:38 ckpt.pt
+-rw-------  1 rintern18 docker      17624 Sep  4 01:46 edit_heads_smoke.pt
+-rw-------  1 rintern18 docker 1046192032 Sep  3 22:21 final.pt
+-rw-------  1 rintern18 docker 1046192032 Sep  3 21:51 ft_baseline.pt
+-rw-------  1 rintern18 docker 1046192032 Sep  3 21:52 ft_selfcond.pt
+drwx------  3 rintern18 docker       4096 Sep  3 21:38 out_base
+drwx------  3 rintern18 docker       4096 Sep  3 21:45 out_sc
+drwx------  3 rintern18 docker       4096 Sep  3 22:17 probe
+-rw-------  1 rintern18 docker 1046192032 Sep  3 22:18 probe_model.pt
+-rw-------  1 rintern18 docker 1046192032 Sep  4 01:31 rt0.pt
+drwx------ 37 rintern18 docker       4096 Sep  3 21:33 tc100_train
+drwx------  7 rintern18 docker       4096 Sep  3 21:34 tc100_val
+=== tc100_train listing ===
+total 148
+drwx------ 37 rintern18 docker 4096 Sep  3 21:33 .
+drwx------  7 rintern18 docker 4096 Sep  4 01:46 ..
+drwx------  2 rintern18 docker 4096 Sep  3 21:27 121119
+drwx------  2 rintern18 docker 4096 Sep  3 21:33 121908
+drwx------  2 rintern18 docker 4096 Sep  3 21:31 122615
+drwx------  2 rintern18 docker 4096 Sep  3 21:31 122619
+drwx------  2 rintern18 docker 4096 Sep  3 21:33 122947
+drwx------  2 rintern18 docker 4096 Sep  3 21:26 1240
+drwx------  2 rintern18 docker 4096 Sep  3 21:26 1241
+=== .pt count (top) ===
+0
+=== .pt count (recursive) ===
+1583
+=== sample recursive paths ===
+/tmp/wf_data/tc100_train/132655/150-132655-0023.pt
+/tmp/wf_data/tc100_train/132655/150-132655-0028.pt
+/tmp/wf_data/tc100_train/132655/150-132655-0008.pt
+=== val ===
+294

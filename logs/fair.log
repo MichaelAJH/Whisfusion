@@ -1,0 +1,4 @@
+=== 460h ep6 on test-clean (n=200) ===
+SUMMARY: {"native": 8.38, "head": 8.07, "oracle": 3.97, "ctc": 8.42, "mbr": 7.08, "mbr_multi": 7.45, "head_fallbacks": 154, "n": 200}
+=== 460h ep6 on test-other (n=200) ===
+SUMMARY: {"native": 19.19, "head": 19.21, "oracle": 12.3, "ctc": 21.35, "mbr": 18.94, "mbr_multi": 19.03, "head_fallbacks": 174, "n": 200}

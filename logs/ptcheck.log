@@ -1,0 +1,3 @@
+keys: ['hidden_states', 'transcript']
+hidden_states shape: torch.Size([1500, 768]) torch.bfloat16
+transcript: 'CHAPTER NINETY NINE THE LAW WE HAVE SEEN HOW QUIETLY'

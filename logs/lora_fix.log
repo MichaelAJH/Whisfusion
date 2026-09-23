@@ -1,0 +1,15 @@
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+train 200 files x1ep | LoRA r=16 params=2875392 | lr 0.0001 lam_fill 2.0
+ep0 step50 L_del=0.642 L_ins=0.632 L_fill=0.381 (50ex 16s)
+ep0 step100 L_del=0.359 L_ins=0.267 L_fill=0.150 (50ex 32s)
+ep0 step150 L_del=0.396 L_ins=0.391 L_fill=0.240 (50ex 47s)
+ep0 step200 L_del=0.442 L_ins=0.384 L_fill=0.192 (50ex 63s)
+== epoch 0 saved /tmp/wf_data/lora_heads_fix.pt ==
+DONE
+EXIT=0

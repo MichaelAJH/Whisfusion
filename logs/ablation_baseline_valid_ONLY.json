@@ -1,0 +1,1356 @@
+{
+  "summary": {
+    "baseline": {
+      "mean_wer": 5.76,
+      "cramp": 85,
+      "skip_files": 6,
+      "ins": 7,
+      "del": 11,
+      "sub": 74
+    },
+    "oracle_len": {
+      "mean_wer": 71.39,
+      "cramp": 924,
+      "skip_files": 1,
+      "ins": 1,
+      "del": 859,
+      "sub": 65
+    },
+    "conf_decode": {
+      "mean_wer": 76.11,
+      "cramp": 1051,
+      "skip_files": 4,
+      "ins": 7,
+      "del": 929,
+      "sub": 122
+    }
+  },
+  "rows": [
+    {
+      "file": "1320-122612-0000.flac",
+      "gt_len": 98,
+      "baseline": {
+        "wer": 9.8,
+        "cramp": 4,
+        "skip": false,
+        "ids": "0/1/3"
+      },
+      "oracle_len": {
+        "wer": 48.8,
+        "cramp": 20,
+        "skip": false,
+        "ids": "0/18/2"
+      },
+      "conf_decode": {
+        "wer": 68.3,
+        "cramp": 27,
+        "skip": true,
+        "ids": "1/22/5"
+      }
+    },
+    {
+      "file": "1320-122612-0001.flac",
+      "gt_len": 64,
+      "baseline": {
+        "wer": 10.0,
+        "cramp": 3,
+        "skip": false,
+        "ids": "0/0/3"
+      },
+      "oracle_len": {
+        "wer": 40.0,
+        "cramp": 12,
+        "skip": false,
+        "ids": "0/12/0"
+      },
+      "conf_decode": {
+        "wer": 56.7,
+        "cramp": 17,
+        "skip": false,
+        "ids": "0/11/6"
+      }
+    },
+    {
+      "file": "1320-122612-0002.flac",
+      "gt_len": 43,
+      "baseline": {
+        "wer": 5.6,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 18,
+        "skip": false,
+        "ids": "0/18/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 18,
+        "skip": false,
+        "ids": "0/18/0"
+      }
+    },
+    {
+      "file": "1320-122612-0003.flac",
+      "gt_len": 65,
+      "baseline": {
+        "wer": 3.8,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 80.8,
+        "cramp": 21,
+        "skip": false,
+        "ids": "0/21/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 26,
+        "skip": false,
+        "ids": "0/26/0"
+      }
+    },
+    {
+      "file": "1320-122612-0004.flac",
+      "gt_len": 42,
+      "baseline": {
+        "wer": 6.7,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 15,
+        "skip": false,
+        "ids": "0/15/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 15,
+        "skip": false,
+        "ids": "0/15/0"
+      }
+    },
+    {
+      "file": "1320-122612-0005.flac",
+      "gt_len": 42,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 21,
+        "skip": false,
+        "ids": "0/21/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 21,
+        "skip": false,
+        "ids": "0/21/0"
+      }
+    },
+    {
+      "file": "1320-122612-0006.flac",
+      "gt_len": 26,
+      "baseline": {
+        "wer": 15.4,
+        "cramp": 1,
+        "skip": true,
+        "ids": "1/0/1"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 13,
+        "skip": false,
+        "ids": "0/13/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 13,
+        "skip": false,
+        "ids": "0/12/1"
+      }
+    },
+    {
+      "file": "1320-122612-0007.flac",
+      "gt_len": 33,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 14,
+        "skip": false,
+        "ids": "0/14/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 14,
+        "skip": false,
+        "ids": "0/14/0"
+      }
+    },
+    {
+      "file": "1320-122612-0008.flac",
+      "gt_len": 52,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 23,
+        "skip": false,
+        "ids": "0/23/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 23,
+        "skip": false,
+        "ids": "0/23/0"
+      }
+    },
+    {
+      "file": "1320-122612-0009.flac",
+      "gt_len": 31,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 12,
+        "skip": false,
+        "ids": "0/12/0"
+      },
+      "conf_decode": {
+        "wer": 50.0,
+        "cramp": 6,
+        "skip": false,
+        "ids": "0/5/1"
+      }
+    },
+    {
+      "file": "1320-122612-0010.flac",
+      "gt_len": 60,
+      "baseline": {
+        "wer": 10.7,
+        "cramp": 3,
+        "skip": false,
+        "ids": "0/1/2"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 28,
+        "skip": false,
+        "ids": "0/28/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 28,
+        "skip": false,
+        "ids": "0/28/0"
+      }
+    },
+    {
+      "file": "1320-122612-0011.flac",
+      "gt_len": 87,
+      "baseline": {
+        "wer": 9.3,
+        "cramp": 4,
+        "skip": false,
+        "ids": "0/1/3"
+      },
+      "oracle_len": {
+        "wer": 27.9,
+        "cramp": 12,
+        "skip": false,
+        "ids": "0/11/1"
+      },
+      "conf_decode": {
+        "wer": 46.5,
+        "cramp": 18,
+        "skip": true,
+        "ids": "2/14/4"
+      }
+    },
+    {
+      "file": "1320-122612-0012.flac",
+      "gt_len": 70,
+      "baseline": {
+        "wer": 3.3,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 40.0,
+        "cramp": 12,
+        "skip": false,
+        "ids": "0/11/1"
+      },
+      "conf_decode": {
+        "wer": 63.3,
+        "cramp": 19,
+        "skip": false,
+        "ids": "0/17/2"
+      }
+    },
+    {
+      "file": "1320-122612-0013.flac",
+      "gt_len": 51,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 50.0,
+        "cramp": 11,
+        "skip": false,
+        "ids": "0/7/4"
+      },
+      "conf_decode": {
+        "wer": 50.0,
+        "cramp": 11,
+        "skip": false,
+        "ids": "0/9/2"
+      }
+    },
+    {
+      "file": "1320-122612-0014.flac",
+      "gt_len": 18,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 7,
+        "skip": false,
+        "ids": "0/7/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 7,
+        "skip": false,
+        "ids": "0/7/0"
+      }
+    },
+    {
+      "file": "1320-122612-0015.flac",
+      "gt_len": 43,
+      "baseline": {
+        "wer": 10.0,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 20,
+        "skip": false,
+        "ids": "0/20/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 20,
+        "skip": false,
+        "ids": "0/20/0"
+      }
+    },
+    {
+      "file": "1320-122612-0016.flac",
+      "gt_len": 22,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 12,
+        "skip": false,
+        "ids": "0/12/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 12,
+        "skip": false,
+        "ids": "0/12/0"
+      }
+    },
+    {
+      "file": "1320-122617-0000.flac",
+      "gt_len": 51,
+      "baseline": {
+        "wer": 10.5,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 19,
+        "skip": false,
+        "ids": "0/19/0"
+      },
+      "conf_decode": {
+        "wer": 26.3,
+        "cramp": 5,
+        "skip": false,
+        "ids": "0/0/5"
+      }
+    },
+    {
+      "file": "1320-122617-0001.flac",
+      "gt_len": 92,
+      "baseline": {
+        "wer": 5.0,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/1/1"
+      },
+      "oracle_len": {
+        "wer": 35.0,
+        "cramp": 14,
+        "skip": false,
+        "ids": "0/12/2"
+      },
+      "conf_decode": {
+        "wer": 42.5,
+        "cramp": 17,
+        "skip": false,
+        "ids": "0/16/1"
+      }
+    },
+    {
+      "file": "1320-122617-0002.flac",
+      "gt_len": 100,
+      "baseline": {
+        "wer": 4.5,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 9.1,
+        "cramp": 4,
+        "skip": false,
+        "ids": "0/0/4"
+      },
+      "conf_decode": {
+        "wer": 20.5,
+        "cramp": 9,
+        "skip": false,
+        "ids": "0/6/3"
+      }
+    },
+    {
+      "file": "1320-122617-0003.flac",
+      "gt_len": 45,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 50.0,
+        "cramp": 11,
+        "skip": false,
+        "ids": "0/10/1"
+      },
+      "conf_decode": {
+        "wer": 63.6,
+        "cramp": 14,
+        "skip": false,
+        "ids": "0/13/1"
+      }
+    },
+    {
+      "file": "1320-122617-0004.flac",
+      "gt_len": 88,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 36.1,
+        "cramp": 13,
+        "skip": false,
+        "ids": "0/9/4"
+      },
+      "conf_decode": {
+        "wer": 16.7,
+        "cramp": 6,
+        "skip": false,
+        "ids": "0/1/5"
+      }
+    },
+    {
+      "file": "1320-122617-0005.flac",
+      "gt_len": 31,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 13,
+        "skip": false,
+        "ids": "0/13/0"
+      },
+      "conf_decode": {
+        "wer": 76.9,
+        "cramp": 10,
+        "skip": false,
+        "ids": "0/8/2"
+      }
+    },
+    {
+      "file": "1320-122617-0006.flac",
+      "gt_len": 39,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 58.8,
+        "cramp": 10,
+        "skip": false,
+        "ids": "0/9/1"
+      },
+      "conf_decode": {
+        "wer": 94.1,
+        "cramp": 16,
+        "skip": false,
+        "ids": "0/14/2"
+      }
+    },
+    {
+      "file": "1320-122617-0007.flac",
+      "gt_len": 121,
+      "baseline": {
+        "wer": 11.7,
+        "cramp": 7,
+        "skip": false,
+        "ids": "0/1/6"
+      },
+      "oracle_len": {
+        "wer": 28.3,
+        "cramp": 17,
+        "skip": false,
+        "ids": "0/11/6"
+      },
+      "conf_decode": {
+        "wer": 41.7,
+        "cramp": 24,
+        "skip": true,
+        "ids": "1/16/8"
+      }
+    },
+    {
+      "file": "1320-122617-0008.flac",
+      "gt_len": 28,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 14,
+        "skip": false,
+        "ids": "0/14/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 14,
+        "skip": false,
+        "ids": "0/14/0"
+      }
+    },
+    {
+      "file": "1320-122617-0009.flac",
+      "gt_len": 58,
+      "baseline": {
+        "wer": 7.7,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 26,
+        "skip": false,
+        "ids": "0/26/0"
+      },
+      "conf_decode": {
+        "wer": 96.2,
+        "cramp": 24,
+        "skip": false,
+        "ids": "1/20/4"
+      }
+    },
+    {
+      "file": "1320-122617-0010.flac",
+      "gt_len": 65,
+      "baseline": {
+        "wer": 4.3,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 56.5,
+        "cramp": 13,
+        "skip": false,
+        "ids": "0/12/1"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 23,
+        "skip": false,
+        "ids": "0/23/0"
+      }
+    },
+    {
+      "file": "1320-122617-0011.flac",
+      "gt_len": 74,
+      "baseline": {
+        "wer": 3.2,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 67.7,
+        "cramp": 21,
+        "skip": false,
+        "ids": "0/19/2"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 31,
+        "skip": false,
+        "ids": "0/31/0"
+      }
+    },
+    {
+      "file": "1320-122617-0012.flac",
+      "gt_len": 54,
+      "baseline": {
+        "wer": 7.7,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 26,
+        "skip": false,
+        "ids": "0/26/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 26,
+        "skip": false,
+        "ids": "0/26/0"
+      }
+    },
+    {
+      "file": "1320-122617-0013.flac",
+      "gt_len": 73,
+      "baseline": {
+        "wer": 3.2,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 51.6,
+        "cramp": 16,
+        "skip": false,
+        "ids": "0/14/2"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 31,
+        "skip": false,
+        "ids": "0/31/0"
+      }
+    },
+    {
+      "file": "1320-122617-0014.flac",
+      "gt_len": 36,
+      "baseline": {
+        "wer": 12.5,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 81.2,
+        "cramp": 13,
+        "skip": false,
+        "ids": "0/12/1"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 16,
+        "skip": false,
+        "ids": "0/14/2"
+      }
+    },
+    {
+      "file": "1320-122617-0015.flac",
+      "gt_len": 32,
+      "baseline": {
+        "wer": 21.4,
+        "cramp": 2,
+        "skip": true,
+        "ids": "1/1/1"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 14,
+        "skip": false,
+        "ids": "0/14/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 14,
+        "skip": false,
+        "ids": "0/14/0"
+      }
+    },
+    {
+      "file": "1320-122617-0016.flac",
+      "gt_len": 78,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 51.6,
+        "cramp": 15,
+        "skip": true,
+        "ids": "1/12/3"
+      },
+      "conf_decode": {
+        "wer": 54.8,
+        "cramp": 17,
+        "skip": false,
+        "ids": "0/10/7"
+      }
+    },
+    {
+      "file": "1320-122617-0017.flac",
+      "gt_len": 35,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 17,
+        "skip": false,
+        "ids": "0/17/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 17,
+        "skip": false,
+        "ids": "0/16/1"
+      }
+    },
+    {
+      "file": "1320-122617-0018.flac",
+      "gt_len": 63,
+      "baseline": {
+        "wer": 6.9,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 31.0,
+        "cramp": 9,
+        "skip": false,
+        "ids": "0/7/2"
+      },
+      "conf_decode": {
+        "wer": 65.5,
+        "cramp": 19,
+        "skip": false,
+        "ids": "0/16/3"
+      }
+    },
+    {
+      "file": "1320-122617-0019.flac",
+      "gt_len": 53,
+      "baseline": {
+        "wer": 9.5,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 66.7,
+        "cramp": 14,
+        "skip": false,
+        "ids": "0/13/1"
+      },
+      "conf_decode": {
+        "wer": 61.9,
+        "cramp": 13,
+        "skip": false,
+        "ids": "0/7/6"
+      }
+    },
+    {
+      "file": "1320-122617-0020.flac",
+      "gt_len": 65,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 40.7,
+        "cramp": 11,
+        "skip": false,
+        "ids": "0/8/3"
+      },
+      "conf_decode": {
+        "wer": 48.1,
+        "cramp": 13,
+        "skip": false,
+        "ids": "0/8/5"
+      }
+    },
+    {
+      "file": "1320-122617-0021.flac",
+      "gt_len": 36,
+      "baseline": {
+        "wer": 9.5,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/1/1"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 21,
+        "skip": false,
+        "ids": "0/21/0"
+      },
+      "conf_decode": {
+        "wer": 90.5,
+        "cramp": 19,
+        "skip": false,
+        "ids": "0/19/0"
+      }
+    },
+    {
+      "file": "1320-122617-0022.flac",
+      "gt_len": 28,
+      "baseline": {
+        "wer": 16.7,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 12,
+        "skip": false,
+        "ids": "0/12/0"
+      },
+      "conf_decode": {
+        "wer": 66.7,
+        "cramp": 8,
+        "skip": false,
+        "ids": "0/4/4"
+      }
+    },
+    {
+      "file": "1320-122617-0023.flac",
+      "gt_len": 60,
+      "baseline": {
+        "wer": 3.8,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 76.9,
+        "cramp": 20,
+        "skip": false,
+        "ids": "0/19/1"
+      },
+      "conf_decode": {
+        "wer": 50.0,
+        "cramp": 13,
+        "skip": false,
+        "ids": "0/13/0"
+      }
+    },
+    {
+      "file": "1320-122617-0024.flac",
+      "gt_len": 63,
+      "baseline": {
+        "wer": 8.3,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 41.7,
+        "cramp": 10,
+        "skip": false,
+        "ids": "0/8/2"
+      },
+      "conf_decode": {
+        "wer": 54.2,
+        "cramp": 12,
+        "skip": false,
+        "ids": "1/7/5"
+      }
+    },
+    {
+      "file": "1320-122617-0025.flac",
+      "gt_len": 47,
+      "baseline": {
+        "wer": 8.3,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 62.5,
+        "cramp": 15,
+        "skip": false,
+        "ids": "0/15/0"
+      },
+      "conf_decode": {
+        "wer": 79.2,
+        "cramp": 19,
+        "skip": false,
+        "ids": "0/18/1"
+      }
+    },
+    {
+      "file": "1320-122617-0026.flac",
+      "gt_len": 34,
+      "baseline": {
+        "wer": 6.7,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 15,
+        "skip": false,
+        "ids": "0/15/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 15,
+        "skip": false,
+        "ids": "0/15/0"
+      }
+    },
+    {
+      "file": "1320-122617-0027.flac",
+      "gt_len": 41,
+      "baseline": {
+        "wer": 5.6,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 18,
+        "skip": false,
+        "ids": "0/18/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 18,
+        "skip": false,
+        "ids": "0/18/0"
+      }
+    },
+    {
+      "file": "1320-122617-0028.flac",
+      "gt_len": 117,
+      "baseline": {
+        "wer": 9.6,
+        "cramp": 4,
+        "skip": true,
+        "ids": "1/0/4"
+      },
+      "oracle_len": {
+        "wer": 21.2,
+        "cramp": 11,
+        "skip": false,
+        "ids": "0/8/3"
+      },
+      "conf_decode": {
+        "wer": 67.3,
+        "cramp": 35,
+        "skip": false,
+        "ids": "0/28/7"
+      }
+    },
+    {
+      "file": "1320-122617-0029.flac",
+      "gt_len": 61,
+      "baseline": {
+        "wer": 3.2,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 31,
+        "skip": false,
+        "ids": "0/30/1"
+      },
+      "conf_decode": {
+        "wer": 74.2,
+        "cramp": 23,
+        "skip": false,
+        "ids": "0/16/7"
+      }
+    },
+    {
+      "file": "1320-122617-0030.flac",
+      "gt_len": 24,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 11,
+        "skip": false,
+        "ids": "0/11/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 11,
+        "skip": false,
+        "ids": "0/11/0"
+      }
+    },
+    {
+      "file": "1320-122617-0031.flac",
+      "gt_len": 41,
+      "baseline": {
+        "wer": 15.8,
+        "cramp": 3,
+        "skip": false,
+        "ids": "0/2/1"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 19,
+        "skip": false,
+        "ids": "0/19/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 19,
+        "skip": false,
+        "ids": "0/19/0"
+      }
+    },
+    {
+      "file": "1320-122617-0032.flac",
+      "gt_len": 92,
+      "baseline": {
+        "wer": 7.0,
+        "cramp": 1,
+        "skip": true,
+        "ids": "2/0/1"
+      },
+      "oracle_len": {
+        "wer": 34.9,
+        "cramp": 15,
+        "skip": false,
+        "ids": "0/15/0"
+      },
+      "conf_decode": {
+        "wer": 58.1,
+        "cramp": 25,
+        "skip": false,
+        "ids": "0/20/5"
+      }
+    },
+    {
+      "file": "1320-122617-0033.flac",
+      "gt_len": 71,
+      "baseline": {
+        "wer": 2.9,
+        "cramp": 0,
+        "skip": true,
+        "ids": "1/0/0"
+      },
+      "oracle_len": {
+        "wer": 71.4,
+        "cramp": 25,
+        "skip": false,
+        "ids": "0/24/1"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 35,
+        "skip": false,
+        "ids": "0/35/0"
+      }
+    },
+    {
+      "file": "1320-122617-0034.flac",
+      "gt_len": 76,
+      "baseline": {
+        "wer": 6.5,
+        "cramp": 2,
+        "skip": false,
+        "ids": "0/0/2"
+      },
+      "oracle_len": {
+        "wer": 29.0,
+        "cramp": 9,
+        "skip": false,
+        "ids": "0/6/3"
+      },
+      "conf_decode": {
+        "wer": 51.6,
+        "cramp": 16,
+        "skip": false,
+        "ids": "0/11/5"
+      }
+    },
+    {
+      "file": "1320-122617-0035.flac",
+      "gt_len": 123,
+      "baseline": {
+        "wer": 5.2,
+        "cramp": 3,
+        "skip": false,
+        "ids": "0/1/2"
+      },
+      "oracle_len": {
+        "wer": 15.5,
+        "cramp": 9,
+        "skip": false,
+        "ids": "0/5/4"
+      },
+      "conf_decode": {
+        "wer": 29.3,
+        "cramp": 16,
+        "skip": true,
+        "ids": "1/12/4"
+      }
+    },
+    {
+      "file": "1320-122617-0036.flac",
+      "gt_len": 86,
+      "baseline": {
+        "wer": 10.8,
+        "cramp": 4,
+        "skip": false,
+        "ids": "0/0/4"
+      },
+      "oracle_len": {
+        "wer": 56.8,
+        "cramp": 21,
+        "skip": false,
+        "ids": "0/18/3"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 37,
+        "skip": false,
+        "ids": "0/37/0"
+      }
+    },
+    {
+      "file": "1320-122617-0037.flac",
+      "gt_len": 54,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 37.5,
+        "cramp": 9,
+        "skip": false,
+        "ids": "0/8/1"
+      },
+      "conf_decode": {
+        "wer": 25.0,
+        "cramp": 6,
+        "skip": false,
+        "ids": "0/3/3"
+      }
+    },
+    {
+      "file": "1320-122617-0038.flac",
+      "gt_len": 15,
+      "baseline": {
+        "wer": 16.7,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 6,
+        "skip": false,
+        "ids": "0/6/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 6,
+        "skip": false,
+        "ids": "0/6/0"
+      }
+    },
+    {
+      "file": "1320-122617-0039.flac",
+      "gt_len": 59,
+      "baseline": {
+        "wer": 4.2,
+        "cramp": 1,
+        "skip": false,
+        "ids": "0/0/1"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 24,
+        "skip": false,
+        "ids": "0/24/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 24,
+        "skip": false,
+        "ids": "0/24/0"
+      }
+    },
+    {
+      "file": "1320-122617-0040.flac",
+      "gt_len": 52,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 53.6,
+        "cramp": 15,
+        "skip": false,
+        "ids": "0/14/1"
+      },
+      "conf_decode": {
+        "wer": 46.4,
+        "cramp": 13,
+        "skip": false,
+        "ids": "0/11/2"
+      }
+    },
+    {
+      "file": "1320-122617-0041.flac",
+      "gt_len": 28,
+      "baseline": {
+        "wer": 0.0,
+        "cramp": 0,
+        "skip": false,
+        "ids": "0/0/0"
+      },
+      "oracle_len": {
+        "wer": 100.0,
+        "cramp": 12,
+        "skip": false,
+        "ids": "0/12/0"
+      },
+      "conf_decode": {
+        "wer": 100.0,
+        "cramp": 12,
+        "skip": false,
+        "ids": "0/12/0"
+      }
+    },
+    {
+      "file": "2094-142345-0000.flac",
+      "gt_len": 113,
+      "baseline": {
+        "wer": 12.2,
+        "cramp": 5,
+        "skip": true,
+        "ids": "1/1/4"
+      },
+      "oracle_len": {
+        "wer": 30.6,
+        "cramp": 15,
+        "skip": false,
+        "ids": "0/11/4"
+      },
+      "conf_decode": {
+        "wer": 30.6,
+        "cramp": 15,
+        "skip": false,
+        "ids": "0/12/3"
+      }
+    }
+  ],
+  "INVALID": {
+    "status": "INVALID \u2014 do not cite oracle_len / conf_decode as results",
+    "reason": "Both intervention decodes are degenerate regime artifacts: conf_decode commits pad first (pad is the highest-confidence token) and starves content; oracle_len truncates the 256-canvas the model was trained on, so it predicts pad inside the content region. Both massively under-generate (del 859/929 vs baseline 11).",
+    "valid_arm": "baseline only (WER 5.76 \u2014 reproduces the paper, validates the patched env)",
+    "lesson": "Model is tightly coupled to its training decode regime; decode-time interventions break it. Any cramp/skip fix must be TRAINED into the adapter, not swapped at inference (echoes Phase-1: frozen-model decode-time interventions do not convert)."
+  }
+}

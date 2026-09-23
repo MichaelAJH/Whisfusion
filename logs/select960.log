@@ -1,0 +1,12 @@
+=== DEV ranking (mean MBR over dev-clean + dev-other) ===
+  ep0: dev-clean native=11.73 mbr=10.83 | dev-other native=13.46 mbr=12.73 | mean_mbr=11.78
+  ep1: dev-clean native=11.73 mbr=10.42 | dev-other native=13.46 mbr=12.51 | mean_mbr=11.46
+  ep2: dev-clean native=11.73 mbr=10.7 | dev-other native=13.46 mbr=12.39 | mean_mbr=11.54
+  ep3: dev-clean native=11.73 mbr=11.09 | dev-other native=13.46 mbr=12.48 | mean_mbr=11.79
+
+=== BEST by dev mean-MBR: ep1 (11.46) ===
+=== FINAL on test-clean + test-other ===
+  [ep1] test-clean: native=8.38 ctc=8.68 mbr=7.29 oracle=3.97 (n=200)
+  [ep1] test-other: native=19.19 ctc=19.62 mbr=18.44 oracle=12.3 (n=200)
+SELECT_DONE
+EXIT=0

@@ -1,0 +1,3 @@
+=== cleanup old junk ===
+/dev/sda4           406G  237G      149G  62% /tmp
+=== download train-clean-360 ===

@@ -1,0 +1,6 @@
+=== cardinality-only CTC placement, guard 0.2 ===
+SUMMARY: {"native": 5.42, "head": 5.29, "oracle": 1.62, "ctc": 5.48, "head_fallbacks": 35, "n": 40}
+=== cardinality-only CTC placement, guard 0.35 ===
+SUMMARY: {"native": 5.42, "head": 5.29, "oracle": 1.62, "ctc": 5.48, "head_fallbacks": 35, "n": 40}
+=== cardinality-only CTC placement, guard 0.5 ===
+SUMMARY: {"native": 5.42, "head": 5.29, "oracle": 1.62, "ctc": 5.48, "head_fallbacks": 35, "n": 40}

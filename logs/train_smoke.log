@@ -1,0 +1,40 @@
+Using bfloat16 Automatic Mixed Precision (AMP)
+Stage 2 fine-tuning - Output directory: /tmp/wf_smoke/out_sc/ft2-Diff_LLaMA_170M-1788429261
+==> Training full model weights (Full fine-tuning)
+Seed set to 42
+Found 59 total .pt files from 1 directories.
+Found 82 total .pt files from 1 directories.
+Loaded base + warm-start '/tmp/wf_smoke/ckpt.pt' (201 tensors)
+Learning rate scaling: 1e-05 -> 3.5355339059327384e-07
+  (scale: 0.35, Stage 2 multiplier: 0.1)
+
+--- Stage 2 Fine-tuning Parameter Info ---
+Total parameters: 261,531,648
+Trainable parameters: 261,531,648
+Trainable ratio: 100.0%
+--------------------------
+
+Using extended warmup for 0 steps (10% of training)
+Starting Stage 2 fine-tuning...
+Total epochs: 1
+Steps per epoch: 8
+Effective steps (with gradient accumulation): 8
+Total effective steps: 8
+Device batch size: 8
+Total batch size: 8
+Gradient Accumulation Steps: 1
+Base learning rate: 1e-05
+Scaled learning rate: 3.5355339059327384e-07
+Weight decay: 0.01
+Gradient clipping: 0.5
+Epoch 1/1:   0%|          | 0/8 [00:00<?, ?it/s]Epoch 1/1:   0%|          | 0/8 [00:02<?, ?it/s, loss=0.00914, lr=1e-5]Epoch 1/1:  12%|█▎        | 1/8 [00:02<00:15,  2.16s/it, loss=0.00914, lr=1e-5]Epoch 1/1:  12%|█▎        | 1/8 [00:02<00:15,  2.16s/it, loss=0.00245, lr=9.62e-6]Epoch 1/1:  12%|█▎        | 1/8 [00:02<00:15,  2.16s/it, loss=0.0141, lr=8.54e-6] Epoch 1/1:  38%|███▊      | 3/8 [00:02<00:03,  1.57it/s, loss=0.0141, lr=8.54e-6]Epoch 1/1:  38%|███▊      | 3/8 [00:02<00:03,  1.57it/s, loss=0.0119, lr=6.91e-6]Epoch 1/1:  38%|███▊      | 3/8 [00:02<00:03,  1.57it/s, loss=0.0291, lr=5e-6]   Epoch 1/1:  62%|██████▎   | 5/8 [00:02<00:01,  2.83it/s, loss=0.0291, lr=5e-6]Epoch 1/1:  62%|██████▎   | 5/8 [00:02<00:01,  2.83it/s, loss=0.000849, lr=3.09e-6]Epoch 1/1:  75%|███████▌  | 6/8 [00:02<00:00,  3.49it/s, loss=0.000849, lr=3.09e-6]Epoch 1/1:  75%|███████▌  | 6/8 [00:02<00:00,  3.49it/s, loss=0.0139, lr=1.47e-6]  Epoch 1/1:  75%|███████▌  | 6/8 [00:02<00:00,  3.49it/s, loss=0.000415, lr=3.84e-7]Epoch 1/1: 100%|██████████| 8/8 [00:02<00:00,  5.06it/s, loss=0.000415, lr=3.84e-7]Epoch 1/1: 100%|██████████| 8/8 [00:02<00:00,  2.85it/s, loss=0.000415, lr=3.84e-7]
+
+Epoch 1 - Average training loss: 0.0102
+
+Validating...
+Epoch 1 | Train Loss: 0.0102 | Val Loss: 0.0236 | LR: 3.84e-07
+ -> validation loss improved.
+Saved best full model to /tmp/wf_smoke/out_sc/ft2-Diff_LLaMA_170M-1788429261/model_best.pt
+
+Stage 2 fine-tuning complete!
+Best validation loss: 0.0236

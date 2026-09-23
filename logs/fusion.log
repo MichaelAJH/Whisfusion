@@ -1,0 +1,43 @@
+=== TRAIN fusion head (8k utt x3) ===
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+fusion-head train 8000 files x3ep lr 0.001
+ep0 step1000 L_del=0.225 L_ins=0.266 (1000ex 222s)
+ep0 step2000 L_del=0.160 L_ins=0.189 (1000ex 443s)
+ep0 step3000 L_del=0.133 L_ins=0.166 (1000ex 665s)
+ep0 step4000 L_del=0.136 L_ins=0.165 (1000ex 886s)
+ep0 step5000 L_del=0.159 L_ins=0.188 (1000ex 1107s)
+ep0 step6000 L_del=0.159 L_ins=0.191 (1000ex 1328s)
+ep0 step7000 L_del=0.144 L_ins=0.186 (1000ex 1552s)
+ep0 step8000 L_del=0.157 L_ins=0.194 (1000ex 1777s)
+== epoch 0 saved ==
+ep1 step9000 L_del=0.133 L_ins=0.170 (1000ex 2002s)
+ep1 step10000 L_del=0.131 L_ins=0.155 (1000ex 2227s)
+ep1 step11000 L_del=0.120 L_ins=0.155 (1000ex 2452s)
+ep1 step12000 L_del=0.125 L_ins=0.159 (1000ex 2677s)
+ep1 step13000 L_del=0.147 L_ins=0.181 (1000ex 2902s)
+ep1 step14000 L_del=0.152 L_ins=0.189 (1000ex 3127s)
+ep1 step15000 L_del=0.141 L_ins=0.187 (1000ex 3352s)
+ep1 step16000 L_del=0.164 L_ins=0.204 (1000ex 3578s)
+== epoch 1 saved ==
+ep2 step17000 L_del=0.134 L_ins=0.165 (1000ex 3803s)
+ep2 step18000 L_del=0.126 L_ins=0.155 (1000ex 4028s)
+ep2 step19000 L_del=0.121 L_ins=0.160 (1000ex 4252s)
+ep2 step20000 L_del=0.129 L_ins=0.163 (1000ex 4474s)
+ep2 step21000 L_del=0.154 L_ins=0.185 (1000ex 4696s)
+ep2 step22000 L_del=0.163 L_ins=0.194 (1000ex 4918s)
+ep2 step23000 L_del=0.141 L_ins=0.183 (1000ex 5142s)
+ep2 step24000 L_del=0.157 L_ins=0.204 (1000ex 5364s)
+== epoch 2 saved ==
+DONE
+=== EVAL fusion thresh 0.4 ===
+SUMMARY: {"native": 5.42, "head": 5.46, "oracle": 1.62, "ctc": 5.42, "fusion": 6.41, "head_fallbacks": 34, "n": 40}
+=== EVAL fusion thresh 0.6 ===
+SUMMARY: {"native": 5.42, "head": 5.29, "oracle": 1.62, "ctc": 5.42, "fusion": 6.45, "head_fallbacks": 35, "n": 40}
+=== EVAL fusion thresh 0.8 ===
+SUMMARY: {"native": 5.42, "head": 5.3, "oracle": 1.7, "ctc": 5.42, "fusion": 6.88, "head_fallbacks": 35, "n": 40}

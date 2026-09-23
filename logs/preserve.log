@@ -1,0 +1,22 @@
+preserved to /home:
+ 
+4096 .
+4096 ..
+876215712 base.safetensors
+133263550 ctc_460h.pt
+133263550 ctc_460h_best.pt
+133263550 ctc_460h_ep5.pt
+133263550 ctc_460h_ep6.pt
+133263550 ctc_460h_ep7.pt
+399731570 ctc_960h.pt
+399731570 ctc_960h_best.pt
+399731570 ctc_960h_ep0.pt
+399731570 ctc_960h_ep1.pt
+399731570 ctc_960h_ep2.pt
+399731570 ctc_960h_ep3.pt
+133263800 ctc_head_100h.pt
+133263800 ctc_head_100h_best.pt
+17584 fusion_head.pt
+11575734 lora_heads.pt
+14759701 seq_head.pt
+1046192032 whisfusion_stage2_decoder.pt

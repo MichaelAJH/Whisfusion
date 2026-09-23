@@ -1,0 +1,86 @@
+=== TRAIN cardinality heads (1583 files x3) ===
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+training on 1583 files, 3 epochs, lr 0.001
+ep0 step200 loss_del=0.1662 loss_ins=0.1887 (200 ex, 24s)
+ep0 step400 loss_del=0.1197 loss_ins=0.1289 (200 ex, 49s)
+ep0 step600 loss_del=0.1364 loss_ins=0.1283 (200 ex, 73s)
+ep0 step800 loss_del=0.1118 loss_ins=0.1094 (200 ex, 98s)
+ep0 step1000 loss_del=0.0865 loss_ins=0.0934 (200 ex, 123s)
+ep0 step1200 loss_del=0.0942 loss_ins=0.0916 (200 ex, 147s)
+ep0 step1400 loss_del=0.1022 loss_ins=0.1121 (200 ex, 172s)
+== epoch 0 done, saved /tmp/wf_data/edit_heads.pt ==
+ep1 step1600 loss_del=0.0996 loss_ins=0.0976 (17 ex, 196s)
+ep1 step1800 loss_del=0.1432 loss_ins=0.1433 (200 ex, 221s)
+ep1 step2000 loss_del=0.1160 loss_ins=0.1272 (200 ex, 245s)
+ep1 step2200 loss_del=0.1258 loss_ins=0.1177 (200 ex, 270s)
+ep1 step2400 loss_del=0.1297 loss_ins=0.1236 (200 ex, 294s)
+ep1 step2600 loss_del=0.0948 loss_ins=0.0922 (200 ex, 319s)
+ep1 step2800 loss_del=0.0888 loss_ins=0.0859 (200 ex, 343s)
+ep1 step3000 loss_del=0.1066 loss_ins=0.1112 (200 ex, 368s)
+== epoch 1 done, saved /tmp/wf_data/edit_heads.pt ==
+ep2 step3200 loss_del=0.1198 loss_ins=0.1043 (34 ex, 393s)
+ep2 step3400 loss_del=0.1570 loss_ins=0.1641 (200 ex, 417s)
+ep2 step3600 loss_del=0.1082 loss_ins=0.1200 (200 ex, 442s)
+ep2 step3800 loss_del=0.1327 loss_ins=0.1233 (200 ex, 466s)
+ep2 step4000 loss_del=0.1214 loss_ins=0.1214 (200 ex, 491s)
+ep2 step4200 loss_del=0.0944 loss_ins=0.0980 (200 ex, 515s)
+ep2 step4400 loss_del=0.0967 loss_ins=0.0992 (200 ex, 540s)
+ep2 step4600 loss_del=0.1018 loss_ins=0.1129 (200 ex, 564s)
+== epoch 2 done, saved /tmp/wf_data/edit_heads.pt ==
+DONE
+=== EVAL native vs head vs oracle (40 test-clean) ===
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+[1] 1320-122612-0000.flac native=2.4 head=4.9 oracle=0.0
+[2] 1320-122612-0001.flac native=10.0 head=6.7 oracle=3.3
+[3] 1320-122612-0002.flac native=5.6 head=5.6 oracle=94.4
+[4] 1320-122612-0003.flac native=7.7 head=7.7 oracle=0.0
+[5] 1320-122612-0004.flac native=6.7 head=6.7 oracle=6.7
+[6] 1320-122612-0005.flac native=0.0 head=0.0 oracle=0.0
+[7] 1320-122612-0006.flac native=7.7 head=15.4 oracle=0.0
+[8] 1320-122612-0007.flac native=14.3 head=7.1 oracle=0.0
+[9] 1320-122612-0008.flac native=4.3 head=4.3 oracle=0.0
+[10] 1320-122612-0009.flac native=0.0 head=0.0 oracle=0.0
+[11] 1320-122612-0010.flac native=10.7 head=10.7 oracle=96.4
+[12] 1320-122612-0011.flac native=7.0 head=7.0 oracle=2.3
+[13] 1320-122612-0012.flac native=6.7 head=6.7 oracle=0.0
+[14] 1320-122612-0013.flac native=4.5 head=4.5 oracle=0.0
+[15] 1320-122612-0014.flac native=0.0 head=0.0 oracle=0.0
+[16] 1320-122612-0015.flac native=15.0 head=15.0 oracle=0.0
+[17] 1320-122612-0016.flac native=0.0 head=0.0 oracle=0.0
+[18] 1320-122617-0000.flac native=10.5 head=10.5 oracle=5.3
+[19] 1320-122617-0001.flac native=2.5 head=2.5 oracle=0.0
+[20] 1320-122617-0002.flac native=6.8 head=9.1 oracle=2.3
+[21] 1320-122617-0003.flac native=0.0 head=0.0 oracle=0.0
+[22] 1320-122617-0004.flac native=5.6 head=5.6 oracle=0.0
+[23] 1320-122617-0005.flac native=0.0 head=15.4 oracle=0.0
+[24] 1320-122617-0006.flac native=0.0 head=0.0 oracle=0.0
+[25] 1320-122617-0007.flac native=13.3 head=13.3 oracle=0.0
+[26] 1320-122617-0008.flac native=0.0 head=0.0 oracle=0.0
+[27] 1320-122617-0009.flac native=7.7 head=7.7 oracle=3.8
+[28] 1320-122617-0010.flac native=4.3 head=4.3 oracle=0.0
+[29] 1320-122617-0011.flac native=3.2 head=3.2 oracle=3.2
+[30] 1320-122617-0012.flac native=11.5 head=11.5 oracle=0.0
+[31] 1320-122617-0013.flac native=3.2 head=3.2 oracle=3.2
+[32] 1320-122617-0014.flac native=12.5 head=12.5 oracle=6.2
+[33] 1320-122617-0015.flac native=14.3 head=14.3 oracle=14.3
+[34] 1320-122617-0016.flac native=3.2 head=3.2 oracle=0.0
+[35] 1320-122617-0017.flac native=0.0 head=5.9 oracle=0.0
+[36] 1320-122617-0018.flac native=10.3 head=10.3 oracle=3.4
+[37] 1320-122617-0019.flac native=9.5 head=9.5 oracle=4.8
+[38] 1320-122617-0020.flac native=0.0 head=0.0 oracle=0.0
+[39] 1320-122617-0021.flac native=9.5 head=9.5 oracle=0.0
+[40] 1320-122617-0022.flac native=16.7 head=25.0 oracle=8.3
+
+SUMMARY: {"native": 6.19, "head": 6.97, "oracle": 6.45, "head_fallbacks": 28, "n": 40}

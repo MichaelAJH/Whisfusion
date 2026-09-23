@@ -1,0 +1,331 @@
+{
+  "summary": {
+    "native": 600.26,
+    "head": 600.26,
+    "oracle": 438.91,
+    "head_fallbacks": 40,
+    "n": 40
+  },
+  "rows": [
+    {
+      "file": "1320-122612-0000.flac",
+      "gt_len": 98,
+      "hyp_len": 255,
+      "native": 400.0,
+      "head": 400.0,
+      "oracle": 400.0
+    },
+    {
+      "file": "1320-122612-0001.flac",
+      "gt_len": 64,
+      "hyp_len": 255,
+      "native": 106.7,
+      "head": 106.7,
+      "oracle": 86.7
+    },
+    {
+      "file": "1320-122612-0002.flac",
+      "gt_len": 43,
+      "hyp_len": 255,
+      "native": 1144.4,
+      "head": 1144.4,
+      "oracle": 1144.4
+    },
+    {
+      "file": "1320-122612-0003.flac",
+      "gt_len": 65,
+      "hyp_len": 255,
+      "native": 584.6,
+      "head": 584.6,
+      "oracle": 584.6
+    },
+    {
+      "file": "1320-122612-0004.flac",
+      "gt_len": 42,
+      "hyp_len": 255,
+      "native": 166.7,
+      "head": 166.7,
+      "oracle": 166.7
+    },
+    {
+      "file": "1320-122612-0005.flac",
+      "gt_len": 42,
+      "hyp_len": 255,
+      "native": 114.3,
+      "head": 114.3,
+      "oracle": 71.4
+    },
+    {
+      "file": "1320-122612-0006.flac",
+      "gt_len": 26,
+      "hyp_len": 255,
+      "native": 246.2,
+      "head": 246.2,
+      "oracle": 246.2
+    },
+    {
+      "file": "1320-122612-0007.flac",
+      "gt_len": 33,
+      "hyp_len": 255,
+      "native": 1750.0,
+      "head": 1750.0,
+      "oracle": 1750.0
+    },
+    {
+      "file": "1320-122612-0008.flac",
+      "gt_len": 52,
+      "hyp_len": 255,
+      "native": 317.4,
+      "head": 317.4,
+      "oracle": 317.4
+    },
+    {
+      "file": "1320-122612-0009.flac",
+      "gt_len": 31,
+      "hyp_len": 255,
+      "native": 1933.3,
+      "head": 1933.3,
+      "oracle": 1933.3
+    },
+    {
+      "file": "1320-122612-0010.flac",
+      "gt_len": 60,
+      "hyp_len": 255,
+      "native": 800.0,
+      "head": 800.0,
+      "oracle": 800.0
+    },
+    {
+      "file": "1320-122612-0011.flac",
+      "gt_len": 87,
+      "hyp_len": 255,
+      "native": 139.5,
+      "head": 139.5,
+      "oracle": 139.5
+    },
+    {
+      "file": "1320-122612-0012.flac",
+      "gt_len": 70,
+      "hyp_len": 255,
+      "native": 236.7,
+      "head": 236.7,
+      "oracle": 236.7
+    },
+    {
+      "file": "1320-122612-0013.flac",
+      "gt_len": 51,
+      "hyp_len": 255,
+      "native": 286.4,
+      "head": 286.4,
+      "oracle": 100.0
+    },
+    {
+      "file": "1320-122612-0014.flac",
+      "gt_len": 18,
+      "hyp_len": 255,
+      "native": 600.0,
+      "head": 600.0,
+      "oracle": 85.7
+    },
+    {
+      "file": "1320-122612-0015.flac",
+      "gt_len": 43,
+      "hyp_len": 255,
+      "native": 315.0,
+      "head": 315.0,
+      "oracle": 75.0
+    },
+    {
+      "file": "1320-122612-0016.flac",
+      "gt_len": 22,
+      "hyp_len": 255,
+      "native": 858.3,
+      "head": 858.3,
+      "oracle": 75.0
+    },
+    {
+      "file": "1320-122617-0000.flac",
+      "gt_len": 51,
+      "hyp_len": 255,
+      "native": 184.2,
+      "head": 184.2,
+      "oracle": 94.7
+    },
+    {
+      "file": "1320-122617-0001.flac",
+      "gt_len": 92,
+      "hyp_len": 255,
+      "native": 520.0,
+      "head": 520.0,
+      "oracle": 67.5
+    },
+    {
+      "file": "1320-122617-0002.flac",
+      "gt_len": 100,
+      "hyp_len": 255,
+      "native": 209.1,
+      "head": 209.1,
+      "oracle": 209.1
+    },
+    {
+      "file": "1320-122617-0003.flac",
+      "gt_len": 45,
+      "hyp_len": 255,
+      "native": 913.6,
+      "head": 913.6,
+      "oracle": 913.6
+    },
+    {
+      "file": "1320-122617-0004.flac",
+      "gt_len": 88,
+      "hyp_len": 255,
+      "native": 580.6,
+      "head": 580.6,
+      "oracle": 580.6
+    },
+    {
+      "file": "1320-122617-0005.flac",
+      "gt_len": 31,
+      "hyp_len": 255,
+      "native": 130.8,
+      "head": 130.8,
+      "oracle": 130.8
+    },
+    {
+      "file": "1320-122617-0006.flac",
+      "gt_len": 39,
+      "hyp_len": 255,
+      "native": 1235.3,
+      "head": 1235.3,
+      "oracle": 88.2
+    },
+    {
+      "file": "1320-122617-0007.flac",
+      "gt_len": 121,
+      "hyp_len": 255,
+      "native": 115.0,
+      "head": 115.0,
+      "oracle": 115.0
+    },
+    {
+      "file": "1320-122617-0008.flac",
+      "gt_len": 28,
+      "hyp_len": 255,
+      "native": 635.7,
+      "head": 635.7,
+      "oracle": 635.7
+    },
+    {
+      "file": "1320-122617-0009.flac",
+      "gt_len": 58,
+      "hyp_len": 255,
+      "native": 842.3,
+      "head": 842.3,
+      "oracle": 80.8
+    },
+    {
+      "file": "1320-122617-0010.flac",
+      "gt_len": 65,
+      "hyp_len": 255,
+      "native": 356.5,
+      "head": 356.5,
+      "oracle": 356.5
+    },
+    {
+      "file": "1320-122617-0011.flac",
+      "gt_len": 74,
+      "hyp_len": 255,
+      "native": 119.4,
+      "head": 119.4,
+      "oracle": 119.4
+    },
+    {
+      "file": "1320-122617-0012.flac",
+      "gt_len": 54,
+      "hyp_len": 255,
+      "native": 857.7,
+      "head": 857.7,
+      "oracle": 857.7
+    },
+    {
+      "file": "1320-122617-0013.flac",
+      "gt_len": 73,
+      "hyp_len": 255,
+      "native": 667.7,
+      "head": 667.7,
+      "oracle": 83.9
+    },
+    {
+      "file": "1320-122617-0014.flac",
+      "gt_len": 36,
+      "hyp_len": 255,
+      "native": 350.0,
+      "head": 350.0,
+      "oracle": 75.0
+    },
+    {
+      "file": "1320-122617-0015.flac",
+      "gt_len": 32,
+      "hyp_len": 255,
+      "native": 1664.3,
+      "head": 1664.3,
+      "oracle": 1664.3
+    },
+    {
+      "file": "1320-122617-0016.flac",
+      "gt_len": 78,
+      "hyp_len": 255,
+      "native": 171.0,
+      "head": 171.0,
+      "oracle": 171.0
+    },
+    {
+      "file": "1320-122617-0017.flac",
+      "gt_len": 35,
+      "hyp_len": 255,
+      "native": 1352.9,
+      "head": 1352.9,
+      "oracle": 76.5
+    },
+    {
+      "file": "1320-122617-0018.flac",
+      "gt_len": 63,
+      "hyp_len": 255,
+      "native": 751.7,
+      "head": 751.7,
+      "oracle": 751.7
+    },
+    {
+      "file": "1320-122617-0019.flac",
+      "gt_len": 53,
+      "hyp_len": 255,
+      "native": 1023.8,
+      "head": 1023.8,
+      "oracle": 1023.8
+    },
+    {
+      "file": "1320-122617-0020.flac",
+      "gt_len": 65,
+      "hyp_len": 255,
+      "native": 159.3,
+      "head": 159.3,
+      "oracle": 77.8
+    },
+    {
+      "file": "1320-122617-0021.flac",
+      "gt_len": 36,
+      "hyp_len": 255,
+      "native": 1095.2,
+      "head": 1095.2,
+      "oracle": 1095.2
+    },
+    {
+      "file": "1320-122617-0022.flac",
+      "gt_len": 28,
+      "hyp_len": 255,
+      "native": 75.0,
+      "head": 75.0,
+      "oracle": 75.0
+    }
+  ]
+}

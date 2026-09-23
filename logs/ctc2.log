@@ -1,0 +1,14 @@
+CTC train on 1583 files x12 ep, hidden 512, lr 0.0003
+ep0 step800 ctc_loss=13.222 (800ex 25s)
+== epoch 0 saved; CTC greedy val WER 100.0 ==
+ep1 step1600 ctc_loss=5.881 (17ex 49s)
+ep1 step2400 ctc_loss=5.728 (800ex 73s)
+== epoch 1 saved; CTC greedy val WER 100.0 ==
+ep2 step3200 ctc_loss=5.873 (34ex 98s)
+ep2 step4000 ctc_loss=5.708 (800ex 122s)
+== epoch 2 saved; CTC greedy val WER 100.0 ==
+ep3 step4800 ctc_loss=5.901 (51ex 147s)
+ep3 step5600 ctc_loss=5.691 (800ex 171s)
+== epoch 3 saved; CTC greedy val WER 100.0 ==
+ep4 step6400 ctc_loss=5.841 (68ex 196s)
+EXIT=143

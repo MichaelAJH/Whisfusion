@@ -1,0 +1,37 @@
+=== TRAIN BiLSTM seq head (10k x3) ===
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+seq-head train 10000 files x3ep lr 0.0008
+ep0 step1500 L_del=0.198 L_ins=0.225 (1500ex 355s)
+ep0 step3000 L_del=0.153 L_ins=0.180 (1500ex 708s)
+ep0 step4500 L_del=0.174 L_ins=0.192 (1500ex 1065s)
+ep0 step6000 L_del=0.169 L_ins=0.186 (1500ex 1422s)
+ep0 step7500 L_del=0.167 L_ins=0.189 (1500ex 1778s)
+ep0 step9000 L_del=0.158 L_ins=0.184 (1500ex 2137s)
+== epoch 0 saved ==
+ep1 step10500 L_del=0.133 L_ins=0.155 (500ex 2493s)
+ep1 step12000 L_del=0.134 L_ins=0.159 (1500ex 2845s)
+ep1 step13500 L_del=0.125 L_ins=0.148 (1500ex 3198s)
+ep1 step15000 L_del=0.128 L_ins=0.150 (1500ex 3550s)
+ep1 step16500 L_del=0.151 L_ins=0.173 (1500ex 3907s)
+ep1 step18000 L_del=0.142 L_ins=0.163 (1500ex 4264s)
+ep1 step19500 L_del=0.138 L_ins=0.162 (1500ex 4620s)
+== epoch 1 saved ==
+ep2 step21000 L_del=0.123 L_ins=0.152 (1000ex 4973s)
+ep2 step22500 L_del=0.116 L_ins=0.137 (1500ex 5325s)
+ep2 step24000 L_del=0.114 L_ins=0.132 (1500ex 5678s)
+ep2 step25500 L_del=0.134 L_ins=0.152 (1500ex 6034s)
+ep2 step27000 L_del=0.138 L_ins=0.158 (1500ex 6390s)
+ep2 step28500 L_del=0.143 L_ins=0.162 (1500ex 6744s)
+ep2 step30000 L_del=0.129 L_ins=0.147 (1500ex 7100s)
+== epoch 2 saved ==
+DONE
+=== EVAL seq+mbr_multi thresh 0.5 ===
+SUMMARY: {"native": 5.42, "head": 5.33, "oracle": 1.62, "ctc": 5.42, "mbr": 4.93, "seq": 6.15, "mbr_multi": 4.95, "head_fallbacks": 34, "n": 40}
+=== EVAL seq+mbr_multi thresh 0.7 ===
+SUMMARY: {"native": 5.42, "head": 5.22, "oracle": 1.7, "ctc": 5.42, "mbr": 4.93, "seq": 5.88, "mbr_multi": 4.95, "head_fallbacks": 35, "n": 40}

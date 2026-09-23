@@ -10,9 +10,15 @@ import torch
 import torch.nn as nn
 from lightning_utilities.core.imports import RequirementCache
 from typing_extensions import Self
-from flash_attn import flash_attn_func
+try:  # Stage-11 compat
+    from flash_attn import flash_attn_func
+except Exception:  # pragma: no cover
+    flash_attn_func = None
 from lit_gpt.config import Config
-from xformers.ops import SwiGLU
+try:
+    from xformers.ops import SwiGLU
+except Exception:  # pragma: no cover
+    from lit_gpt.torch_swiglu import SwiGLU
 from .fused_rotary_embedding import apply_rotary_emb_func
 RoPECache = Tuple[torch.Tensor, torch.Tensor]
 KVCache = Tuple[torch.Tensor, torch.Tensor]

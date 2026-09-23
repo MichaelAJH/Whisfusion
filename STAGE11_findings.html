@@ -1,0 +1,285 @@
+<title>Whisfusion's Cardinality Wall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#F6F8F9; --panel:#FFFFFF; --ink:#12171A; --muted:#5B6B70;
+    --line:#DCE3E5; --line-strong:#C3CED1;
+    --accent:#0E7C86; --accent-soft:#E1EFF0;
+    --good:#2E7D5B; --good-soft:#E4F1EA;
+    --bad:#B4472F; --bad-soft:#F6E5DF;
+    --shadow:0 1px 2px rgba(18,23,26,.04),0 8px 24px rgba(18,23,26,.05);
+    --serif:"IBM Plex Serif",Georgia,serif;
+    --sans:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#0E1416; --panel:#151D20; --ink:#EAF1F2; --muted:#94A6AB;
+      --line:#243033; --line-strong:#33454A;
+      --accent:#4FC4CE; --accent-soft:#122E31;
+      --good:#6FD3A2; --good-soft:#123027;
+      --bad:#EC8E77; --bad-soft:#32211C;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0E1416; --panel:#151D20; --ink:#EAF1F2; --muted:#94A6AB;
+    --line:#243033; --line-strong:#33454A;
+    --accent:#4FC4CE; --accent-soft:#122E31;
+    --good:#6FD3A2; --good-soft:#123027;
+    --bad:#EC8E77; --bad-soft:#32211C;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:clamp(1.5rem,4vw,4rem) clamp(1.1rem,4vw,2rem)}
+  a{color:var(--accent)}
+  h1,h2,h3{font-family:var(--serif);text-wrap:balance;line-height:1.15;margin:0}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:500}
+  .mono{font-family:var(--mono)}
+
+  /* ---- hero ---- */
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:2.2rem;margin-bottom:2.6rem}
+  .hero h1{font-size:clamp(2.1rem,6vw,3.4rem);font-weight:600;letter-spacing:-.01em;margin:.7rem 0 0}
+  .hero .sub{color:var(--muted);font-size:1.02rem;margin-top:.6rem;max-width:60ch}
+  .thesis{
+    margin-top:1.8rem;padding:1.15rem 1.3rem;border-left:3px solid var(--accent);
+    background:var(--accent-soft);border-radius:0 8px 8px 0;
+    font-family:var(--serif);font-size:1.16rem;font-style:italic;color:var(--ink)
+  }
+  .thesis b{font-style:normal;font-weight:600;color:var(--accent)}
+  .meta{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin-top:1.5rem;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+  .meta span{display:inline-flex;gap:.4rem;align-items:center}
+  .meta b{color:var(--ink);font-weight:500}
+
+  /* ---- scorecard ---- */
+  .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:2.4rem 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem 1.05rem;box-shadow:var(--shadow)}
+  .stat .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{font-family:var(--serif);font-size:1.9rem;font-weight:600;margin-top:.25rem;font-variant-numeric:tabular-nums;line-height:1}
+  .stat .d{font-size:.8rem;color:var(--muted);margin-top:.35rem}
+  .stat.good .v{color:var(--good)} .stat.bad .v{color:var(--bad)} .stat.key .v{color:var(--accent)}
+
+  /* ---- findings ---- */
+  section{margin:2.8rem 0}
+  h2.sec{font-size:1.02rem;font-family:var(--mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-bottom:.6rem;border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+  .finding{display:grid;grid-template-columns:2.4rem 1fr;gap:1rem;margin-bottom:1.8rem}
+  .fnum{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+  .finding h3{font-size:1.28rem;font-weight:600;margin-bottom:.15rem}
+  .verdict{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;padding:.18rem .5rem;border-radius:999px;vertical-align:middle;margin-left:.1rem}
+  .v-good{background:var(--good-soft);color:var(--good)}
+  .v-bad{background:var(--bad-soft);color:var(--bad)}
+  .v-neutral{background:var(--accent-soft);color:var(--accent)}
+  .finding p{margin:.55rem 0}
+  .finding .lead{color:var(--ink)} .finding .why{color:var(--muted);font-size:.94rem}
+
+  /* ---- tables ---- */
+  .tbl-wrap{overflow-x:auto;margin:.9rem 0;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:.83rem}
+  caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.8rem;color:var(--muted);padding:.7rem .9rem .3rem}
+  th,td{padding:.55rem .9rem;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:var(--panel);color:var(--muted);font-weight:500;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--line-strong)}
+  tbody tr:last-child td{border-bottom:none}
+  td.hi{color:var(--good);font-weight:500} td.lo{color:var(--bad);font-weight:500}
+  tr.spot td{background:var(--accent-soft)}
+  .tag{font-family:var(--sans);font-size:.72rem;color:var(--muted)}
+
+  blockquote{margin:1rem 0;padding:.2rem 0 .2rem 1.1rem;border-left:2px solid var(--line-strong);color:var(--muted);font-style:italic}
+
+  /* ---- next ---- */
+  .next{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.5rem 1.6rem;box-shadow:var(--shadow)}
+  .next h3{font-size:1.15rem;margin-bottom:.5rem}
+  .live{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
+
+  footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:.74rem;color:var(--muted);line-height:1.7}
+  strong{font-weight:600}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Whisfusion · Stage 11 · diffusion ASR</div>
+    <h1>Whisfusion's Cardinality Wall</h1>
+    <p class="sub">Why the non-autoregressive decoder drops and shifts subwords — and how far a trained
+      intervention can go before it hits the real bottleneck.</p>
+    <div class="thesis">
+      Fixing a crammed subword is <b>easy</b> once you know where it is — an oracle recovers WER to
+      <b>1.62%</b>. <b>Finding</b> where it is is the open problem: the model does not expose its own errors.
+    </div>
+    <div class="meta">
+      <span>data <b>train-clean-100 → test-clean</b></span>
+      <span>metric <b>WER %</b>, 40-utt subset</span>
+      <span>base <b>Whisper-small enc + SMDM-170M</b></span>
+      <span>decode <b>256-canvas · 4-step remask</b></span>
+    </div>
+  </header>
+
+  <div class="board">
+    <div class="stat"><div class="k">Native decode</div><div class="v">~5.5</div><div class="d">short-audio WER, the baseline</div></div>
+    <div class="stat bad"><div class="k">Full fine-tune</div><div class="v">94</div><div class="d">any full-FT collapses the model</div></div>
+    <div class="stat good"><div class="k">Oracle + LoRA fill</div><div class="v">1.62</div><div class="d">ceiling once placement is known</div></div>
+    <div class="stat good"><div class="k">MBR vs released (clean)</div><div class="v">7.29</div><div class="d">vs 8.26 released (−12%); noisy regresses</div></div>
+  </div>
+
+  <section>
+    <h2 class="sec">The problem, in one paragraph</h2>
+    <p>Whisfusion decodes text non-autoregressively: a frozen Whisper encoder conditions a masked-diffusion
+      decoder that fills a fixed 256-token canvas in four parallel remasking steps. On clean short audio it
+      reaches ~5–6% WER, but a recurring failure remains — <strong>cramp</strong> (a multi-subword word drops a
+      piece: <span class="mono">TORTOISE→TORTOSE</span>) and <strong>skip</strong> (a spurious piece shifts the
+      suffix: <span class="mono">KEENER→KEEN&nbsp;HER</span>). This study asks whether adjusting token
+      <em>cardinality</em> — inserting or deleting canvas slots to make room — can repair them.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">Five findings, in sequence</h2>
+
+    <div class="finding">
+      <div class="fnum">1</div>
+      <div>
+        <h3>Cramp/skip are conditional-independence errors <span class="verdict v-neutral">diagnosed</span></h3>
+        <p class="lead">Under alignment-free parallel decoding the model commits an inconsistent subword
+          <em>segmentation</em>. At error positions the correct piece is usually in the model's top-k but not
+          top-1 — the knowledge is there; the decode regime loses it. Errors are substitution-dominated
+          (77 sub / 13 del / 10 ins over 60 utterances); gross length is not the issue on short audio.</p>
+        <p class="why">This is the classic non-autoregressive multi-modality problem, localized to subword boundaries.</p>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="fnum">2</div>
+      <div>
+        <h3>The deployed model is un-fine-tunable <span class="verdict v-bad">wall</span></h3>
+        <p class="lead">Every full-model fine-tune collapsed the model — 5% → 90–102% WER — regardless of learning
+          rate, data, or mask schedule. The cause is not plumbing: a load→save round-trip is bit-exact
+          (5.24%). It is the training itself. Even an <em>effectively no-op</em> learning rate drifted all 201
+          weight tensors uniformly by ~2–5% over 396 steps and destroyed the model.</p>
+        <p class="why">The model sits at a razor-sharp minimum. Any destructive full-model update washes out the
+          pretrained decoder — so all adaptation must be frozen-base + low-rank.</p>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="fnum">3</div>
+      <div>
+        <h3>Cardinality is the right lever — frozen, with an oracle <span class="verdict v-good">confirmed</span></h3>
+        <p class="lead">Decode natively, align the hypothesis to ground truth, insert a mask slot where a piece was
+          crammed (or delete a spurious one), and let the <em>frozen</em> model re-fill. The control — re-masking
+          the same region but keeping length fixed — makes things <strong>worse</strong>, isolating cardinality
+          itself as the cause.</p>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Oracle placement + frozen re-fill, 40 utterances</caption>
+            <thead><tr><th>arm</th><th>WER</th><th>error-subset</th><th>files improved</th></tr></thead>
+            <tbody>
+              <tr><td>native decode</td><td>5.47</td><td>8.1</td><td class="tag">—</td></tr>
+              <tr><td>re-mask, keep length</td><td class="lo">8.65</td><td class="lo">12.8</td><td class="tag">control (worse)</td></tr>
+              <tr class="spot"><td>oracle cardinality</td><td class="hi">4.46</td><td class="hi">6.6</td><td>21 / 40 · 1 worse</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="fnum">4</div>
+      <div>
+        <h3>LoRA co-training solves the fill <span class="verdict v-good">breakthrough</span></h3>
+        <p class="lead">A zero-init LoRA (r=16, 2.9M params) on the decoder's attention, co-trained with the edit
+          heads under a dual loss — edit prediction plus a mask-fill objective that keeps generation intact —
+          makes the model a far better filler. Given the correct cardinality structure, the oracle ceiling
+          <strong>collapses from 4.04 to 1.62 WER</strong>.</p>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Oracle ceiling, frozen filler vs. LoRA filler</caption>
+            <thead><tr><th>filler</th><th>oracle WER</th><th>relative gain</th></tr></thead>
+            <tbody>
+              <tr><td>frozen decoder</td><td>4.04</td><td class="tag">—</td></tr>
+              <tr class="spot"><td>LoRA co-trained</td><td class="hi">1.62</td><td class="hi">−60%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="why">The corrective half of the problem is essentially solved. The first attempt diverged
+          (no gradient clipping + hot LR reproduced Finding&nbsp;2 through the LoRA); clipping and a lower LR fixed it.</p>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="fnum">5</div>
+      <div>
+        <h3>Placement is the hard, unsolved core <span class="verdict v-bad">wall</span></h3>
+        <p class="lead">Every learned attempt to predict <em>where</em> to edit fails to beat leaving the model
+          alone. A head on the decoder's hidden states and confidence never beats native at any precision
+          threshold. LoRA-reshaped states barely move it. An acoustic CTC aligner (31% WER on its own) imports
+          its errors as spurious edits and is far worse.</p>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Learned placement sources vs. native (LoRA filler throughout)</caption>
+            <thead><tr><th>placement source</th><th>best WER</th><th>vs native</th></tr></thead>
+            <tbody>
+              <tr><td>native decode</td><td>5.42</td><td class="tag">baseline</td></tr>
+              <tr><td>hidden-state + confidence head</td><td class="lo">5.29</td><td class="tag">noise</td></tr>
+              <tr><td>acoustic CTC · MLP (31% WER)</td><td class="lo">15.8</td><td class="lo">much worse</td></tr>
+              <tr><td>acoustic CTC · conv (25% WER)</td><td class="lo">10.4</td><td class="lo">worse, but closing</td></tr>
+              <tr><td><strong>acoustic CTC · conv (6.5%, 100h)</strong></td><td>5.42</td><td class="tag">parity with native</td></tr>
+              <tr><td>learned fusion / BiLSTM context head</td><td class="lo">5.9–6.4</td><td class="lo">all overfit, worse</td></tr>
+              <tr class="spot"><td><strong>MBR selection (native vs CTC-edited)</strong></td><td class="hi">4.93</td><td class="hi">beats native, −9%</td></tr>
+              <tr><td>oracle (upper bound)</td><td class="hi">1.62</td><td class="hi">−70%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <blockquote>If the model exposed where it cramps, it wouldn't cramp there. The error location is exactly
+          the signal the decoder lacks — and a light acoustic aligner is too noisy to supply it.</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="next">
+      <div class="eyebrow" style="color:var(--good)">the breakthrough (validated on representative data)</div>
+      <h3 style="margin-top:.5rem">MBR selection beats native — clean and noisy</h3>
+      <p style="margin:.6rem 0 0;color:var(--muted)">The unlock was to stop <em>placing</em> and start
+        <em>selecting</em>: per utterance, generate both the native and the CTC-edited hypothesis and keep whichever
+        the decoder scores higher — applying a cardinality edit only when the model itself prefers it.</p>
+      <div class="tbl-wrap" style="margin-top:1rem">
+        <table>
+          <caption>Baseline chain vs the RELEASED model, identical 200-utt held-out sets (960h CTC, dev-selected)</caption>
+          <thead><tr><th>system</th><th>test-clean</th><th>test-other</th></tr></thead>
+          <tbody>
+            <tr><td>released open weights</td><td>8.26</td><td>17.17</td></tr>
+            <tr><td>+ our LoRA filler (clean-trained)</td><td>8.38</td><td class="lo">19.19 — LoRA hurts noisy</td></tr>
+            <tr class="spot"><td><strong>+ LoRA + cardinality (MBR)</strong></td><td class="hi">7.29 (−12% vs released)</td><td class="lo">18.44 (worse than 17.17)</td></tr>
+            <tr><td>oracle placement (ceiling)</td><td>3.97</td><td>12.30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:.8rem 0 0;color:var(--muted)"><strong style="color:var(--ink)">Honest verdict, vs the
+        released model:</strong> cardinality+MBR is a genuine win on <strong style="color:var(--ink)">clean audio
+        (8.26 → 7.29, −12%)</strong>, but regresses on noisy audio (17.17 → 18.44). We tested the obvious fix —
+        retraining the filler with noisy data — and it <strong style="color:var(--ink)">does not work</strong>: the
+        degradation merely <em>moves</em> to clean (clean-only filler = good clean/bad noisy; mixed filler = bad
+        clean/good noisy). This is the same sharp-minimum <em>fragility</em>: the model can't hold both regimes in one
+        LoRA filler, and more training only makes it worse. <strong style="color:var(--ink)">Deployable configuration:
+        </strong> clean audio → filler+CTC+MBR (−12%); noisy audio → the released model as-is. <em>Note:</em> early
+        5.42/4.93 figures were a sorted single-speaker subset; these are multi-speaker, same-n, vs the true release.</p>
+    </div>
+  </section>
+
+  <footer>
+    Whisfusion Stage-11 intervention study · frozen Whisper-small encoder + SMDM-170M masked-diffusion decoder ·
+    256-token canvas, 4-step random-remask, 15 candidates.<br>
+    WER on a 40-utterance LibriSpeech test-clean subset; native decode is stochastic, so compare arms within a run.
+    Oracle arms use ground-truth alignment as an upper bound.
+  </footer>
+
+</div>

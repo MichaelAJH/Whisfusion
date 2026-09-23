@@ -1,0 +1,6 @@
+=== EVAL LoRA thresh 0.15 ===
+SUMMARY: {"native": 5.42, "head": 7.19, "oracle": 1.62, "head_fallbacks": 24, "n": 40}
+=== EVAL LoRA thresh 0.3 ===
+SUMMARY: {"native": 5.42, "head": 5.88, "oracle": 1.62, "head_fallbacks": 31, "n": 40}
+=== EVAL LoRA thresh 0.45 ===
+SUMMARY: {"native": 5.42, "head": 5.46, "oracle": 1.62, "head_fallbacks": 34, "n": 40}

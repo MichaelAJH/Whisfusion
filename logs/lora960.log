@@ -1,0 +1,30 @@
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+train 20000 files, epochs 0->2 | LoRA r=16 params=2875392 | lr 0.0001 lam_fill 2.0 seed 42
+ep0 step1000 L_del=0.339 L_ins=0.332 L_fill=0.229 (1000ex 319s)
+ep0 step2000 L_del=0.285 L_ins=0.389 L_fill=0.233 (1000ex 638s)
+ep0 step3000 L_del=0.274 L_ins=0.348 L_fill=0.224 (1000ex 957s)
+ep0 step4000 L_del=0.276 L_ins=0.348 L_fill=0.230 (1000ex 1269s)
+ep0 step5000 L_del=0.271 L_ins=0.349 L_fill=0.242 (1000ex 1579s)
+ep0 step6000 L_del=0.281 L_ins=0.344 L_fill=0.254 (1000ex 1890s)
+ep0 step7000 L_del=0.301 L_ins=0.361 L_fill=0.238 (1000ex 2202s)
+ep0 step8000 L_del=0.281 L_ins=0.329 L_fill=0.221 (1000ex 2513s)
+ep0 step9000 L_del=0.293 L_ins=0.335 L_fill=0.247 (1000ex 2824s)
+ep0 step10000 L_del=0.306 L_ins=0.364 L_fill=0.237 (1000ex 3136s)
+ep0 step11000 L_del=0.282 L_ins=0.315 L_fill=0.226 (1000ex 3448s)
+ep0 step12000 L_del=0.284 L_ins=0.305 L_fill=0.238 (1000ex 3760s)
+ep0 step13000 L_del=0.273 L_ins=0.285 L_fill=0.243 (1000ex 4072s)
+ep0 step14000 L_del=0.295 L_ins=0.323 L_fill=0.248 (1000ex 4384s)
+ep0 step15000 L_del=0.303 L_ins=0.325 L_fill=0.241 (1000ex 4695s)
+ep0 step16000 L_del=0.305 L_ins=0.337 L_fill=0.247 (1000ex 5008s)
+ep0 step17000 L_del=0.295 L_ins=0.330 L_fill=0.255 (1000ex 5320s)
+ep0 step18000 L_del=0.329 L_ins=0.342 L_fill=0.267 (1000ex 5632s)
+ep0 step19000 L_del=0.276 L_ins=0.283 L_fill=0.248 (1000ex 5944s)
+== epoch 0 saved /tmp/wf_data/lora_heads_960.pt ==
+ep1 step20000 L_del=0.304 L_ins=0.349 L_fill=0.238 (13ex 6258s)
+EXIT=143

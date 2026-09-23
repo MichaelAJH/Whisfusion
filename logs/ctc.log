@@ -1,0 +1,32 @@
+CTC train on 1583 files x6 ep, hidden 1024, lr 0.0003
+ep0 step400 ctc_loss=23.139 (400ex 11s)
+ep0 step800 ctc_loss=5.475 (400ex 21s)
+ep0 step1200 ctc_loss=2.370 (400ex 31s)
+== epoch 0 saved; CTC greedy val WER 48.5 ==
+ep1 step1600 ctc_loss=1.559 (17ex 43s)
+ep1 step2000 ctc_loss=1.284 (400ex 53s)
+ep1 step2400 ctc_loss=1.003 (400ex 63s)
+ep1 step2800 ctc_loss=0.647 (400ex 73s)
+== epoch 1 saved; CTC greedy val WER 37.8 ==
+ep2 step3200 ctc_loss=0.737 (34ex 84s)
+ep2 step3600 ctc_loss=0.676 (400ex 94s)
+ep2 step4000 ctc_loss=0.574 (400ex 105s)
+ep2 step4400 ctc_loss=0.387 (400ex 115s)
+== epoch 2 saved; CTC greedy val WER 32.9 ==
+ep3 step4800 ctc_loss=0.424 (51ex 126s)
+ep3 step5200 ctc_loss=0.415 (400ex 136s)
+ep3 step5600 ctc_loss=0.354 (400ex 146s)
+ep3 step6000 ctc_loss=0.242 (400ex 157s)
+== epoch 3 saved; CTC greedy val WER 31.1 ==
+ep4 step6400 ctc_loss=0.284 (68ex 168s)
+ep4 step6800 ctc_loss=0.261 (400ex 178s)
+ep4 step7200 ctc_loss=0.228 (400ex 188s)
+ep4 step7600 ctc_loss=0.153 (400ex 198s)
+== epoch 4 saved; CTC greedy val WER 32.1 ==
+ep5 step8000 ctc_loss=0.200 (85ex 209s)
+ep5 step8400 ctc_loss=0.181 (400ex 219s)
+ep5 step8800 ctc_loss=0.147 (400ex 230s)
+ep5 step9200 ctc_loss=0.114 (400ex 240s)
+== epoch 5 saved; CTC greedy val WER 31.1 ==
+DONE
+EXIT=0

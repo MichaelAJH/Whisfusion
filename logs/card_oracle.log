@@ -1,0 +1,49 @@
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+[1] 1320-122612-0000.flac native=2.4 equal_remask=2.4 card=0.0
+[2] 1320-122612-0001.flac native=6.7 equal_remask=6.7 card=3.3
+[3] 1320-122612-0002.flac native=0.0 equal_remask=0.0 card=0.0
+[4] 1320-122612-0003.flac native=7.7 equal_remask=7.7 card=0.0
+[5] 1320-122612-0004.flac native=6.7 equal_remask=6.7 card=6.7
+[6] 1320-122612-0005.flac native=4.8 equal_remask=4.8 card=4.8
+[7] 1320-122612-0006.flac native=15.4 equal_remask=15.4 card=0.0
+[8] 1320-122612-0007.flac native=7.1 equal_remask=7.1 card=0.0
+[9] 1320-122612-0008.flac native=0.0 equal_remask=0.0 card=0.0
+[10] 1320-122612-0009.flac native=0.0 equal_remask=0.0 card=0.0
+[11] 1320-122612-0010.flac native=7.1 equal_remask=96.4 card=96.4
+[12] 1320-122612-0011.flac native=9.3 equal_remask=65.1 card=2.3
+[13] 1320-122612-0012.flac native=3.3 equal_remask=0.0 card=0.0
+[14] 1320-122612-0013.flac native=0.0 equal_remask=0.0 card=0.0
+[15] 1320-122612-0014.flac native=0.0 equal_remask=0.0 card=0.0
+[16] 1320-122612-0015.flac native=15.0 equal_remask=15.0 card=10.0
+[17] 1320-122612-0016.flac native=0.0 equal_remask=0.0 card=0.0
+[18] 1320-122617-0000.flac native=5.3 equal_remask=5.3 card=5.3
+[19] 1320-122617-0001.flac native=7.5 equal_remask=2.5 card=0.0
+[20] 1320-122617-0002.flac native=4.5 equal_remask=4.5 card=4.5
+[21] 1320-122617-0003.flac native=0.0 equal_remask=0.0 card=0.0
+[22] 1320-122617-0004.flac native=2.8 equal_remask=2.8 card=0.0
+[23] 1320-122617-0005.flac native=0.0 equal_remask=0.0 card=0.0
+[24] 1320-122617-0006.flac native=0.0 equal_remask=0.0 card=0.0
+[25] 1320-122617-0007.flac native=11.7 equal_remask=10.0 card=1.7
+[26] 1320-122617-0008.flac native=0.0 equal_remask=0.0 card=0.0
+[27] 1320-122617-0009.flac native=7.7 equal_remask=7.7 card=0.0
+[28] 1320-122617-0010.flac native=4.3 equal_remask=4.3 card=0.0
+[29] 1320-122617-0011.flac native=6.5 equal_remask=3.2 card=3.2
+[30] 1320-122617-0012.flac native=0.0 equal_remask=0.0 card=0.0
+[31] 1320-122617-0013.flac native=3.2 equal_remask=3.2 card=3.2
+[32] 1320-122617-0014.flac native=12.5 equal_remask=12.5 card=6.2
+[33] 1320-122617-0015.flac native=21.4 equal_remask=21.4 card=14.3
+[34] 1320-122617-0016.flac native=3.2 equal_remask=3.2 card=0.0
+[35] 1320-122617-0017.flac native=0.0 equal_remask=0.0 card=0.0
+[36] 1320-122617-0018.flac native=6.9 equal_remask=6.9 card=3.4
+[37] 1320-122617-0019.flac native=9.5 equal_remask=4.8 card=4.8
+[38] 1320-122617-0020.flac native=0.0 equal_remask=0.0 card=0.0
+[39] 1320-122617-0021.flac native=9.5 equal_remask=9.5 card=0.0
+[40] 1320-122617-0022.flac native=16.7 equal_remask=16.7 card=8.3
+
+SUMMARY (mean WER): {"native": 5.47, "remask_equal_len": 8.65, "oracle_cardinality": 4.46}

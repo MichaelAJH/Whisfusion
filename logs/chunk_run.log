@@ -1,0 +1,18 @@
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisfusion model...
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+1320-122612 dur=65s chunks=3 WER whole=75.8 chunked=51.1
+1320-122617 dur=85s chunks=3 WER whole=84.9 chunked=36.3
+260-123286 dur=50s chunks=2 WER whole=66.1 chunked=21.3
+260-123288 dur=60s chunks=2 WER whole=68.1 chunked=45.4
+260-123440 dur=46s chunks=2 WER whole=65.9 chunked=32.5
+5639-40744 dur=99s chunks=4 WER whole=87.2 chunked=52.8
+6930-75918 dur=82s chunks=3 WER whole=81.5 chunked=43.5
+6930-76324 dur=36s chunks=2 WER whole=47.6 chunked=42.9
+6930-81414 dur=62s chunks=3 WER whole=73.0 chunked=50.0
+
+SUMMARY: {"n": 9, "mean_wer_whole": 72.2, "mean_wer_chunked": 41.8}

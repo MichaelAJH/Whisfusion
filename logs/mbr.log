@@ -1,0 +1,6 @@
+=== MBR selection, guard 0.35 ===
+SUMMARY: {"native": 5.42, "head": 5.29, "oracle": 1.62, "ctc": 5.42, "mbr": 4.93, "head_fallbacks": 35, "n": 40}
+=== MBR selection, guard 0.5 ===
+SUMMARY: {"native": 5.42, "head": 5.29, "oracle": 1.62, "ctc": 5.42, "mbr": 4.93, "head_fallbacks": 35, "n": 40}
+=== MBR selection, guard 0.8 ===
+SUMMARY: {"native": 5.42, "head": 5.29, "oracle": 1.62, "ctc": 5.42, "mbr": 4.93, "head_fallbacks": 35, "n": 40}

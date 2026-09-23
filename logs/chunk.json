@@ -1,0 +1,72 @@
+{
+  "summary": {
+    "n": 9,
+    "mean_wer_whole": 72.2,
+    "mean_wer_chunked": 41.8
+  },
+  "rows": [
+    {
+      "group": "1320-122612",
+      "dur_s": 65.5,
+      "n_chunks": 3,
+      "wer_whole": 75.8,
+      "wer_chunked": 51.1
+    },
+    {
+      "group": "1320-122617",
+      "dur_s": 85.0,
+      "n_chunks": 3,
+      "wer_whole": 84.9,
+      "wer_chunked": 36.3
+    },
+    {
+      "group": "260-123286",
+      "dur_s": 50.1,
+      "n_chunks": 2,
+      "wer_whole": 66.1,
+      "wer_chunked": 21.3
+    },
+    {
+      "group": "260-123288",
+      "dur_s": 59.6,
+      "n_chunks": 2,
+      "wer_whole": 68.1,
+      "wer_chunked": 45.4
+    },
+    {
+      "group": "260-123440",
+      "dur_s": 45.8,
+      "n_chunks": 2,
+      "wer_whole": 65.9,
+      "wer_chunked": 32.5
+    },
+    {
+      "group": "5639-40744",
+      "dur_s": 98.6,
+      "n_chunks": 4,
+      "wer_whole": 87.2,
+      "wer_chunked": 52.8
+    },
+    {
+      "group": "6930-75918",
+      "dur_s": 81.9,
+      "n_chunks": 3,
+      "wer_whole": 81.5,
+      "wer_chunked": 43.5
+    },
+    {
+      "group": "6930-76324",
+      "dur_s": 36.0,
+      "n_chunks": 2,
+      "wer_whole": 47.6,
+      "wer_chunked": 42.9
+    },
+    {
+      "group": "6930-81414",
+      "dur_s": 61.9,
+      "n_chunks": 3,
+      "wer_whole": 73.0,
+      "wer_chunked": 50.0
+    }
+  ]
+}

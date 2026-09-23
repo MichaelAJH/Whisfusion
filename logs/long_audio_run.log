@@ -1,0 +1,114 @@
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisfusion model...
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+1320-122612 n=1 dur=14s gt_len=98 pred_len=97 wer=2.4 [<128]
+1320-122612 n=2 dur=24s gt_len=162 pred_len=166 wer=11.3 [128-200]
+1320-122612 n=4 dur=42s gt_len=270 pred_len=161 wer=54.8 [>256(overflow)]
+1320-122612 n=8 dur=65s gt_len=413 pred_len=167 wer=72.5 [>256(overflow)]
+1320-122612 n=12 dur=102s gt_len=643 pred_len=149 wer=85.6 [>256(overflow)]
+1320-122617 n=1 dur=8s gt_len=51 pred_len=50 wer=10.5 [<128]
+1320-122617 n=2 dur=22s gt_len=143 pred_len=147 wer=13.6 [128-200]
+1320-122617 n=4 dur=43s gt_len=288 pred_len=168 wer=65.6 [>256(overflow)]
+1320-122617 n=8 dur=85s gt_len=567 pred_len=156 wer=83.7 [>256(overflow)]
+1320-122617 n=12 dur=118s gt_len=792 pred_len=164 wer=86.7 [>256(overflow)]
+2094-142345 n=1 dur=23s gt_len=113 pred_len=114 wer=16.3 [<128]
+260-123286 n=1 dur=7s gt_len=29 pred_len=29 wer=0.0 [<128]
+260-123286 n=2 dur=11s gt_len=45 pred_len=45 wer=0.0 [<128]
+260-123286 n=4 dur=29s gt_len=150 pred_len=143 wer=30.2 [128-200]
+260-123286 n=8 dur=50s gt_len=272 pred_len=147 wer=64.6 [>256(overflow)]
+260-123286 n=12 dur=68s gt_len=366 pred_len=145 wer=73.0 [>256(overflow)]
+260-123288 n=1 dur=3s gt_len=15 pred_len=15 wer=0.0 [<128]
+260-123288 n=2 dur=9s gt_len=41 pred_len=41 wer=10.5 [<128]
+260-123288 n=4 dur=25s gt_len=156 pred_len=156 wer=15.6 [128-200]
+260-123288 n=8 dur=60s gt_len=335 pred_len=162 wer=70.2 [>256(overflow)]
+260-123288 n=12 dur=89s gt_len=512 pred_len=158 wer=78.3 [>256(overflow)]
+260-123440 n=1 dur=2s gt_len=14 pred_len=14 wer=0.0 [<128]
+260-123440 n=2 dur=5s gt_len=18 pred_len=18 wer=0.0 [<128]
+260-123440 n=4 dur=23s gt_len=139 pred_len=139 wer=17.5 [128-200]
+260-123440 n=8 dur=46s gt_len=269 pred_len=165 wer=65.0 [>256(overflow)]
+260-123440 n=12 dur=67s gt_len=391 pred_len=163 wer=77.1 [>256(overflow)]
+5639-40744 n=1 dur=16s gt_len=99 pred_len=99 wer=6.4 [<128]
+5639-40744 n=2 dur=29s gt_len=183 pred_len=179 wer=28.0 [128-200]
+5639-40744 n=4 dur=65s gt_len=410 pred_len=143 wer=83.7 [>256(overflow)]
+5639-40744 n=8 dur=99s gt_len=621 pred_len=142 wer=86.0 [>256(overflow)]
+5639-40744 n=12 dur=111s gt_len=692 pred_len=141 wer=88.8 [>256(overflow)]
+6930-75918 n=1 dur=4s gt_len=18 pred_len=18 wer=0.0 [<128]
+6930-75918 n=2 dur=18s gt_len=114 pred_len=112 wer=3.9 [<128]
+6930-75918 n=4 dur=47s gt_len=286 pred_len=123 wer=72.2 [>256(overflow)]
+6930-75918 n=8 dur=82s gt_len=488 pred_len=152 wer=80.1 [>256(overflow)]
+6930-75918 n=12 dur=101s gt_len=602 pred_len=140 wer=85.4 [>256(overflow)]
+6930-76324 n=1 dur=3s gt_len=13 pred_len=15 wer=25.0 [<128]
+6930-76324 n=2 dur=7s gt_len=38 pred_len=38 wer=21.4 [<128]
+6930-76324 n=4 dur=16s gt_len=105 pred_len=103 wer=11.4 [<128]
+6930-76324 n=8 dur=36s gt_len=244 pred_len=198 wer=45.7 [200-256]
+6930-76324 n=12 dur=58s gt_len=398 pred_len=195 wer=73.8 [>256(overflow)]
+6930-81414 n=1 dur=13s gt_len=65 pred_len=65 wer=0.0 [<128]
+6930-81414 n=2 dur=31s gt_len=159 pred_len=129 wer=44.7 [128-200]
+6930-81414 n=4 dur=38s gt_len=186 pred_len=126 wer=57.3 [128-200]
+6930-81414 n=8 dur=62s gt_len=311 pred_len=126 wer=75.0 [>256(overflow)]
+6930-81414 n=12 dur=90s gt_len=439 pred_len=121 wer=84.0 [>256(overflow)]
+7729-102255 n=1 dur=4s gt_len=21 pred_len=22 wer=14.3 [<128]
+7729-102255 n=2 dur=7s gt_len=41 pred_len=42 wer=6.2 [<128]
+7729-102255 n=4 dur=36s gt_len=207 pred_len=144 wer=68.4 [200-256]
+7729-102255 n=8 dur=91s gt_len=529 pred_len=159 wer=81.0 [>256(overflow)]
+7729-102255 n=12 dur=159s gt_len=930 pred_len=160 wer=92.0 [>256(overflow)]
+
+SUMMARY: {
+  "by_duration": {
+    "0-10s": {
+      "n": 11,
+      "mean_wer": 8.0,
+      "mean_len_err": 0.3,
+      "mean_gt_len": 27.0
+    },
+    "10-20s": {
+      "n": 6,
+      "mean_wer": 4.0,
+      "mean_len_err": -0.8,
+      "mean_gt_len": 88.0
+    },
+    "20-30s": {
+      "n": 7,
+      "mean_wer": 18.9,
+      "mean_len_err": -0.3,
+      "mean_gt_len": 149.0
+    },
+    "30s+": {
+      "n": 27,
+      "mean_wer": 73.9,
+      "mean_len_err": -278.4,
+      "mean_gt_len": 430.0
+    }
+  },
+  "by_gt_len": {
+    "128-200": {
+      "n": 8,
+      "mean_wer": 27.3,
+      "mean_len_err": -11.6,
+      "mean_gt_len": 160.0
+    },
+    "200-256": {
+      "n": 2,
+      "mean_wer": 57.1,
+      "mean_len_err": -54.5,
+      "mean_gt_len": 226.0
+    },
+    "<128": {
+      "n": 18,
+      "mean_wer": 7.1,
+      "mean_len_err": -0.1,
+      "mean_gt_len": 52.0
+    },
+    ">256(overflow)": {
+      "n": 23,
+      "mean_wer": 77.4,
+      "mean_len_err": -318.1,
+      "mean_gt_len": 471.0
+    }
+  },
+  "n_rows": 51
+}

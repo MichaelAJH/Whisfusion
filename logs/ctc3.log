@@ -1,0 +1,10 @@
+CTC train on 1583 files x15 ep, arch transformer, hidden 512, lr 0.0003, warmup 1187
+ep0 step1583 ctc_loss=52.447 (1583ex 48s)
+== epoch 0 saved; CTC greedy val WER 100.0 ==
+ep1 step3166 ctc_loss=5.703 (1583ex 97s)
+== epoch 1 saved; CTC greedy val WER 100.0 ==
+ep2 step4749 ctc_loss=6.173 (1583ex 145s)
+== epoch 2 saved; CTC greedy val WER 100.0 ==
+ep3 step6332 ctc_loss=5.656 (1583ex 194s)
+== epoch 3 saved; CTC greedy val WER 100.0 ==
+EXIT=143

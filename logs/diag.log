@@ -1,0 +1,87 @@
+=== staging final model to node-local ===
+-rw------- 1 rintern18 docker 1046192032 Sep  3 21:38 /tmp/wf_data/ckpt.pt
+-rw------- 1 rintern18 docker 1046192032 Sep  3 22:21 /tmp/wf_data/final.pt
+=== EVAL A: base + ckpt.pt (the warm-start source) ===
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+[0] len gt=98 pred=97 d=-1 wer=2.4 I/D/S=0/0/1 skip=False cramp=1
+[1] len gt=64 pred=66 d=+2 wer=10.0 I/D/S=1/0/2 skip=True cramp=2
+[2] len gt=43 pred=43 d=+0 wer=0.0 I/D/S=0/0/0 skip=False cramp=0
+[3] len gt=65 pred=65 d=+0 wer=7.7 I/D/S=0/0/2 skip=False cramp=2
+[4] len gt=42 pred=43 d=+1 wer=6.7 I/D/S=0/0/1 skip=False cramp=1
+[5] len gt=42 pred=42 d=+0 wer=4.8 I/D/S=0/0/1 skip=False cramp=1
+[6] len gt=26 pred=27 d=+1 wer=15.4 I/D/S=1/0/1 skip=True cramp=1
+[7] len gt=33 pred=34 d=+1 wer=0.0 I/D/S=0/0/0 skip=False cramp=0
+[8] len gt=52 pred=52 d=+0 wer=0.0 I/D/S=0/0/0 skip=False cramp=0
+[9] len gt=31 pred=31 d=+0 wer=0.0 I/D/S=0/0/0 skip=False cramp=0
+[10] len gt=60 pred=59 d=-1 wer=7.1 I/D/S=0/1/1 skip=False cramp=2
+[11] len gt=87 pred=86 d=-1 wer=7.0 I/D/S=0/0/3 skip=False cramp=3
+[12] len gt=70 pred=70 d=+0 wer=3.3 I/D/S=0/0/1 skip=False cramp=1
+[13] len gt=51 pred=50 d=-1 wer=4.5 I/D/S=0/0/1 skip=False cramp=1
+[14] len gt=18 pred=18 d=+0 wer=0.0 I/D/S=0/0/0 skip=False cramp=0
+[15] len gt=43 pred=44 d=+1 wer=15.0 I/D/S=0/1/2 skip=False cramp=3
+[16] len gt=22 pred=22 d=+0 wer=0.0 I/D/S=0/0/0 skip=False cramp=0
+[17] len gt=51 pred=50 d=-1 wer=10.5 I/D/S=0/0/2 skip=False cramp=2
+[18] len gt=92 pred=92 d=+0 wer=5.0 I/D/S=0/1/1 skip=False cramp=2
+[19] len gt=100 pred=101 d=+1 wer=6.8 I/D/S=0/0/3 skip=False cramp=3
+
+SUMMARY: {
+  "n": 20,
+  "mean_wer": 5.3100000000000005,
+  "mean_length_error": 0.1,
+  "over_generation_files": 1,
+  "under_generation_files": 0,
+  "total_insertions": 2,
+  "total_deletions": 3,
+  "total_substitutions": 22,
+  "skip_flag_files": 2,
+  "total_cramp_hits": 25
+}
+wrote logs/inspect_ckpt.json
+=== EVAL B: base + final (whisfusion_stage2_decoder.pt) ===
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+[0] len gt=98 pred=97 d=-1 wer=2.4 I/D/S=0/0/1 skip=False cramp=1
+[1] len gt=64 pred=67 d=+3 wer=6.7 I/D/S=0/0/2 skip=False cramp=2
+[2] len gt=43 pred=44 d=+1 wer=5.6 I/D/S=0/0/1 skip=False cramp=1
+[3] len gt=65 pred=64 d=-1 wer=3.8 I/D/S=0/0/1 skip=False cramp=1
+[4] len gt=42 pred=42 d=+0 wer=6.7 I/D/S=0/0/1 skip=False cramp=1
+[5] len gt=42 pred=42 d=+0 wer=0.0 I/D/S=0/0/0 skip=False cramp=0
+[6] len gt=26 pred=27 d=+1 wer=15.4 I/D/S=1/0/1 skip=True cramp=1
+[7] len gt=33 pred=34 d=+1 wer=14.3 I/D/S=0/0/2 skip=False cramp=2
+[8] len gt=52 pred=52 d=+0 wer=8.7 I/D/S=0/0/2 skip=False cramp=2
+[9] len gt=31 pred=31 d=+0 wer=0.0 I/D/S=0/0/0 skip=False cramp=0
+[10] len gt=60 pred=60 d=+0 wer=3.6 I/D/S=0/0/1 skip=False cramp=1
+[11] len gt=87 pred=86 d=-1 wer=7.0 I/D/S=0/0/3 skip=False cramp=3
+[12] len gt=70 pred=70 d=+0 wer=3.3 I/D/S=0/0/1 skip=False cramp=1
+[13] len gt=51 pred=50 d=-1 wer=4.5 I/D/S=0/0/1 skip=False cramp=1
+[14] len gt=18 pred=18 d=+0 wer=0.0 I/D/S=0/0/0 skip=False cramp=0
+[15] len gt=43 pred=43 d=+0 wer=10.0 I/D/S=0/0/2 skip=False cramp=2
+[16] len gt=22 pred=22 d=+0 wer=0.0 I/D/S=0/0/0 skip=False cramp=0
+[17] len gt=51 pred=50 d=-1 wer=10.5 I/D/S=0/0/2 skip=False cramp=2
+[18] len gt=92 pred=92 d=+0 wer=5.0 I/D/S=0/0/2 skip=False cramp=2
+[19] len gt=100 pred=101 d=+1 wer=6.8 I/D/S=1/0/2 skip=True cramp=2
+
+SUMMARY: {
+  "n": 20,
+  "mean_wer": 5.715,
+  "mean_length_error": 0.1,
+  "over_generation_files": 1,
+  "under_generation_files": 0,
+  "total_insertions": 2,
+  "total_deletions": 0,
+  "total_substitutions": 25,
+  "skip_flag_files": 2,
+  "total_cramp_hits": 25
+}
+wrote logs/inspect_final.json

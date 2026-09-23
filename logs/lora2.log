@@ -1,0 +1,33 @@
+=== JOINT TRAIN (fixed: clip0.5 lr1e-4 lam2) 1583x3 ===
+Loading Whisfusion model...
+/home/rintern18/PE-experiments/whisfusion/src/evaluation/evaluate_whisfusion.py:142: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  adapter_weights = torch.load(self.adapter_path, map_location=self.device)
+Loading Whisper encoder...
+Whisfusion loaded: 261.5M parameters
+Whisper loaded: 241.7M parameters
+Warming up...
+train 1583 files x3ep | LoRA r=16 params=2875392 | lr 0.0001 lam_fill 2.0
+ep0 step400 L_del=0.385 L_ins=0.331 L_fill=0.301 (400ex 127s)
+ep0 step800 L_del=0.290 L_ins=0.287 L_fill=0.166 (400ex 253s)
+ep0 step1200 L_del=0.212 L_ins=0.208 L_fill=0.189 (400ex 379s)
+== epoch 0 saved /tmp/wf_data/lora_heads.pt ==
+ep1 step1600 L_del=0.197 L_ins=0.210 L_fill=0.272 (17ex 505s)
+ep1 step2000 L_del=0.250 L_ins=0.246 L_fill=0.176 (400ex 632s)
+ep1 step2400 L_del=0.235 L_ins=0.243 L_fill=0.247 (400ex 756s)
+ep1 step2800 L_del=0.170 L_ins=0.186 L_fill=0.139 (400ex 880s)
+== epoch 1 saved /tmp/wf_data/lora_heads.pt ==
+ep2 step3200 L_del=0.187 L_ins=0.221 L_fill=0.100 (34ex 1003s)
+ep2 step3600 L_del=0.225 L_ins=0.261 L_fill=0.185 (400ex 1127s)
+ep2 step4000 L_del=0.202 L_ins=0.192 L_fill=0.185 (400ex 1251s)
+ep2 step4400 L_del=0.170 L_ins=0.154 L_fill=0.162 (400ex 1376s)
+== epoch 2 saved /tmp/wf_data/lora_heads.pt ==
+DONE
+=== EVAL LoRA thresh 0.6 ===
+loaded LoRA (r=16) + heads from /tmp/wf_data/lora_heads.pt
+SUMMARY: {"native": 5.42, "head": 5.29, "oracle": 1.62, "head_fallbacks": 35, "n": 40}
+=== EVAL LoRA thresh 0.75 ===
+loaded LoRA (r=16) + heads from /tmp/wf_data/lora_heads.pt
+SUMMARY: {"native": 5.42, "head": 5.3, "oracle": 1.7, "head_fallbacks": 35, "n": 40}
+=== EVAL LoRA thresh 0.9 ===
+loaded LoRA (r=16) + heads from /tmp/wf_data/lora_heads.pt
+SUMMARY: {"native": 5.42, "head": 5.37, "oracle": 1.7, "head_fallbacks": 38, "n": 40}
